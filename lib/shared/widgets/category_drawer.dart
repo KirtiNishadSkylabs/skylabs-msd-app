@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import '../../core/constants/app_strings.dart';
+import '../../core/routing/routes_name.dart';
+import '../../features/auth/bloc/auth_bloc.dart';
 import '../data/nav_taxonomy.dart';
 
 // Accordion-style NavigationDrawer mapping the five-pillar taxonomy.
@@ -38,13 +43,15 @@ class CategoryDrawer extends StatelessWidget {
                 children: [
                   Text(
                     'MSD',
-                    style: textTheme.titleLarge
-                        ?.copyWith(fontWeight: FontWeight.w700),
+                    style: textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   Text(
                     'MySpaDeal',
-                    style: textTheme.bodySmall
-                        ?.copyWith(color: colorScheme.onSurfaceVariant),
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ],
               ),
@@ -56,8 +63,7 @@ class CategoryDrawer extends StatelessWidget {
         const SizedBox(height: 4),
 
         // --- Five-pillar category accordion ---
-        for (final category in kNavTaxonomy)
-          _CategoryTile(category: category),
+        for (final category in kNavTaxonomy) _CategoryTile(category: category),
 
         const SizedBox(height: 4),
         Divider(height: 1, color: colorScheme.outlineVariant),
@@ -68,20 +74,26 @@ class CategoryDrawer extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
           child: Text(
             'More',
-            style: textTheme.labelLarge
-                ?.copyWith(color: colorScheme.onSurfaceVariant),
+            style: textTheme.labelLarge?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
           ),
         ),
         _UtilityTile(icon: Icons.info_outline_rounded, label: 'About Us'),
         _UtilityTile(icon: Icons.mail_outline_rounded, label: 'Contact'),
         _UtilityTile(icon: Icons.work_outline_rounded, label: 'Careers'),
+        _UtilityTile(icon: Icons.privacy_tip_outlined, label: 'Privacy Policy'),
+        _UtilityTile(icon: Icons.gavel_rounded, label: 'Terms of Service'),
         _UtilityTile(
-            icon: Icons.privacy_tip_outlined, label: 'Privacy Policy'),
-        _UtilityTile(
-            icon: Icons.gavel_rounded, label: 'Terms of Service'),
-        _UtilityTile(
-            icon: Icons.accessibility_new_rounded,
-            label: 'Accessibility Statement'),
+          icon: Icons.accessibility_new_rounded,
+          label: 'Accessibility Statement',
+        ),
+
+        // --- Logout (bottom of the drawer) ---
+        const SizedBox(height: 8),
+        Divider(height: 1, color: colorScheme.outlineVariant),
+        const SizedBox(height: 8),
+        const _LogoutTile(),
         const SizedBox(height: 24),
       ],
     );
@@ -117,8 +129,9 @@ class _CategoryTile extends StatelessWidget {
       title: Text(category.name, style: textTheme.titleSmall),
       subtitle: Text(
         '${category.totalItems} services',
-        style:
-            textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+        style: textTheme.bodySmall?.copyWith(
+          color: colorScheme.onSurfaceVariant,
+        ),
       ),
       tilePadding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
       childrenPadding: EdgeInsets.zero,
@@ -170,6 +183,68 @@ class _UtilityTile extends StatelessWidget {
       contentPadding: const EdgeInsets.symmetric(horizontal: 20),
       dense: true,
       visualDensity: VisualDensity.compact,
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+
+class _LogoutTile extends StatelessWidget {
+  const _LogoutTile();
+
+  Future<void> _confirmAndLogout(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        icon: const Icon(Icons.logout_rounded),
+        title: const Text(AppStrings.logoutTitle),
+        content: const Text(AppStrings.logoutMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text(AppStrings.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text(AppStrings.logout),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && context.mounted) {
+      context.read<AuthBloc>().add(OnLogout());
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return BlocConsumer<AuthBloc, AuthState>(
+      listenWhen: (_, current) => current is LoggedOut,
+      listener: (context, _) => context.go(RoutesName.logInScreen),
+      builder: (context, state) {
+        final isLoading = state is LogoutLoading;
+        return ListTile(
+          leading: isLoading
+              ? const SizedBox.square(
+                  dimension: 24,
+                  child: CircularProgressIndicator(strokeWidth: 2.5),
+                )
+              : Icon(Icons.logout_rounded, color: colorScheme.error),
+          title: Text(
+            AppStrings.logout,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: colorScheme.error),
+          ),
+          enabled: !isLoading,
+          onTap: () => _confirmAndLogout(context),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+          dense: true,
+          visualDensity: VisualDensity.compact,
+        );
+      },
     );
   }
 }

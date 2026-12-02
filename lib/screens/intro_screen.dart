@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'auth_screen.dart';
+import 'package:go_router/go_router.dart';
+import '../core/routing/routes_name.dart';
+import '../core/services/session_service.dart';
 
 class _Slide {
   final IconData icon;
@@ -46,12 +48,11 @@ class _IntroScreenState extends State<IntroScreen> {
     ),
   ];
 
-  void _goToAuth() {
+  Future<void> _goToAuth() async {
+    // Intro is shown only on first launch (covers both Skip and Get started).
+    await SessionService().markIntroSeen();
     if (mounted) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const AuthScreen()),
-      );
+      context.go(RoutesName.logInScreen);
     }
   }
 
@@ -87,8 +88,11 @@ class _IntroScreenState extends State<IntroScreen> {
                           Card.filled(
                             child: Padding(
                               padding: const EdgeInsets.all(40),
-                              child: Icon(slide.icon,
-                                  size: 96, color: colorScheme.primary),
+                              child: Icon(
+                                slide.icon,
+                                size: 96,
+                                color: colorScheme.primary,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 32),
@@ -101,7 +105,8 @@ class _IntroScreenState extends State<IntroScreen> {
                           Text(
                             slide.body,
                             style: textTheme.bodyLarge?.copyWith(
-                                color: colorScheme.onSurfaceVariant),
+                              color: colorScheme.onSurfaceVariant,
+                            ),
                             textAlign: TextAlign.center,
                           ),
                         ],
@@ -117,7 +122,9 @@ class _IntroScreenState extends State<IntroScreen> {
                   (i) => AnimatedContainer(
                     duration: const Duration(milliseconds: 300),
                     margin: const EdgeInsets.symmetric(
-                        horizontal: 4, vertical: 8),
+                      horizontal: 4,
+                      vertical: 8,
+                    ),
                     width: i == _currentPage ? 24 : 8,
                     height: 8,
                     decoration: BoxDecoration(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'search_results_screen.dart';
+import 'package:go_router/go_router.dart';
+import '../core/routing/routes_name.dart';
 import '../shared/data/nav_taxonomy.dart';
 import '../shared/utils/deal_images.dart';
 import '../shared/widgets/category_drawer.dart';
@@ -65,8 +66,9 @@ class _FeaturedHeroCard extends StatelessWidget {
           right: 12,
           child: Chip(
             label: Text(tag),
-            labelStyle: textTheme.labelSmall
-                ?.copyWith(color: colorScheme.onSecondaryContainer),
+            labelStyle: textTheme.labelSmall?.copyWith(
+              color: colorScheme.onSecondaryContainer,
+            ),
             backgroundColor: colorScheme.secondaryContainer,
             padding: EdgeInsets.zero,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -131,8 +133,7 @@ class _CategoryCard extends StatelessWidget {
     return Card(
       color: bg,
       elevation: 0,
-      shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
@@ -147,20 +148,24 @@ class _CategoryCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(category.name,
-                              style: textTheme.titleMedium
-                                  ?.copyWith(color: fg)),
+                          Text(
+                            category.name,
+                            style: textTheme.titleMedium?.copyWith(color: fg),
+                          ),
                           const SizedBox(height: 2),
                           Text(
                             '${category.totalItems} services',
                             style: textTheme.bodySmall?.copyWith(
-                                color: fg.withValues(alpha: 0.7)),
+                              color: fg.withValues(alpha: 0.7),
+                            ),
                           ),
                         ],
                       ),
                     ),
-                    Icon(Icons.chevron_right_rounded,
-                        color: fg.withValues(alpha: 0.6)),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: fg.withValues(alpha: 0.6),
+                    ),
                   ],
                 )
               : Column(
@@ -171,13 +176,16 @@ class _CategoryCard extends StatelessWidget {
                     Text(
                       category.name,
                       style: textTheme.titleSmall?.copyWith(
-                          color: fg, fontWeight: FontWeight.w600),
+                        color: fg,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       '${category.totalItems} services',
-                      style: textTheme.bodySmall
-                          ?.copyWith(color: fg.withValues(alpha: 0.7)),
+                      style: textTheme.bodySmall?.copyWith(
+                        color: fg.withValues(alpha: 0.7),
+                      ),
                     ),
                   ],
                 ),
@@ -217,8 +225,9 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _navIndex = 0;
-  final CarouselController _featuredController =
-      CarouselController(initialItem: 0);
+  final CarouselController _featuredController = CarouselController(
+    initialItem: 0,
+  );
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
@@ -233,34 +242,33 @@ class _HomeScreenState extends State<HomeScreen> {
       title: 'Summer Glow Package',
       subtitle: 'Full body treatment • 90 min',
       image: kDealImages[0],
-      tag: '30% OFF'
+      tag: '30% OFF',
     ),
     (
       title: 'Deep Tissue Massage',
       subtitle: 'Stress relief therapy • 60 min',
       image: kDealImages[1],
-      tag: 'Popular'
+      tag: 'Popular',
     ),
     (
       title: 'Facial Rejuvenation',
       subtitle: 'Anti-aging skincare • 45 min',
       image: kDealImages[2],
-      tag: 'New'
+      tag: 'New',
     ),
     (
       title: 'Aromatherapy Bliss',
       subtitle: 'Essential oils therapy • 75 min',
       image: kDealImages[3],
-      tag: 'Best Seller'
+      tag: 'Best Seller',
     ),
     (
       title: 'Hot Stone Therapy',
       subtitle: 'Deep relaxation • 90 min',
       image: kDealImages[4],
-      tag: '20% OFF'
+      tag: '20% OFF',
     ),
   ];
-
 
   // Hot right now — compact carousel (d-6 to d-10)
   static final _hotDeals = [
@@ -268,31 +276,31 @@ class _HomeScreenState extends State<HomeScreen> {
       title: 'Couples Retreat',
       subtitle: 'For two • 90 min',
       image: kDealImages[5],
-      tag: 'Hot'
+      tag: 'Hot',
     ),
     (
       title: 'Detox Body Wrap',
       subtitle: 'Full cleanse • 60 min',
       image: kDealImages[6],
-      tag: '25% OFF'
+      tag: '25% OFF',
     ),
     (
       title: 'Luxury Gold Facial',
       subtitle: 'Anti-aging • 75 min',
       image: kDealImages[7],
-      tag: 'Limited'
+      tag: 'Limited',
     ),
     (
       title: 'Scalp & Hair Spa',
       subtitle: 'Deep care • 45 min',
       image: kDealImages[8],
-      tag: 'New'
+      tag: 'New',
     ),
     (
       title: 'Ayurvedic Retreat',
       subtitle: 'Traditional • 2 hr',
       image: kDealImages[9],
-      tag: '15% OFF'
+      tag: '15% OFF',
     ),
   ];
 
@@ -356,9 +364,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(width: 8),
                 Chip(
                   label: Text(tag),
-                  labelStyle: textTheme.labelSmall
-                      ?.copyWith(color: onContainerColor),
-                  side: BorderSide(color: onContainerColor.withValues(alpha: 0.4)),
+                  labelStyle: textTheme.labelSmall?.copyWith(
+                    color: onContainerColor,
+                  ),
+                  side: BorderSide(
+                    color: onContainerColor.withValues(alpha: 0.4),
+                  ),
                   backgroundColor: containerColor,
                   padding: EdgeInsets.zero,
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -368,14 +379,14 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 12),
             Text(
               headline,
-              style: textTheme.titleLarge
-                  ?.copyWith(color: onContainerColor),
+              style: textTheme.titleLarge?.copyWith(color: onContainerColor),
             ),
             const SizedBox(height: 6),
             Text(
               body,
-              style: textTheme.bodyMedium
-                  ?.copyWith(color: onContainerColor.withValues(alpha: 0.85)),
+              style: textTheme.bodyMedium?.copyWith(
+                color: onContainerColor.withValues(alpha: 0.85),
+              ),
             ),
             const SizedBox(height: 16),
             FilledButton(
@@ -417,16 +428,20 @@ class _HomeScreenState extends State<HomeScreen> {
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(_greeting,
-                  style: textTheme.labelMedium
-                      ?.copyWith(color: colorScheme.onSurfaceVariant)),
+              Text(
+                _greeting,
+                style: textTheme.labelMedium?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ),
               Text('Welcome back', style: textTheme.titleMedium),
             ],
           ),
           actions: [
             IconButton(
-                icon: const Icon(Icons.notifications_outlined),
-                onPressed: () {}),
+              icon: const Icon(Icons.notifications_outlined),
+              onPressed: () {},
+            ),
             Padding(
               padding: const EdgeInsets.only(right: 12),
               child: SizedBox(
@@ -436,8 +451,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   backgroundColor: colorScheme.primaryContainer,
                   child: Text(
                     'S',
-                    style: textTheme.labelLarge
-                        ?.copyWith(color: colorScheme.onPrimaryContainer),
+                    style: textTheme.labelLarge?.copyWith(
+                      color: colorScheme.onPrimaryContainer,
+                    ),
                   ),
                 ),
               ),
@@ -452,23 +468,16 @@ class _HomeScreenState extends State<HomeScreen> {
             child: SearchBar(
               hintText: 'Search spas, treatments...',
               padding: const WidgetStatePropertyAll(
-                  EdgeInsets.symmetric(horizontal: 16)),
+                EdgeInsets.symmetric(horizontal: 16),
+              ),
               leading: const Icon(Icons.search),
               trailing: [
                 IconButton(
                   icon: const Icon(Icons.tune_outlined),
-                  onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) => const SearchResultsScreen()),
-                  ),
-                )
+                  onPressed: () => context.push(RoutesName.searchResultsScreen),
+                ),
               ],
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (_) => const SearchResultsScreen()),
-              ),
+              onTap: () => context.push(RoutesName.searchResultsScreen),
             ),
           ),
         ),
@@ -480,8 +489,8 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Row(
               children: [
                 Expanded(
-                    child: Text('Featured Deals',
-                        style: textTheme.titleLarge)),
+                  child: Text('Featured Deals', style: textTheme.titleLarge),
+                ),
                 TextButton(onPressed: () {}, child: const Text('See all')),
               ],
             ),
@@ -500,12 +509,14 @@ class _HomeScreenState extends State<HomeScreen> {
               flexWeights: const [1, 7, 1],
               onTap: (_) {},
               children: _featuredDeals
-                  .map((deal) => _FeaturedHeroCard(
-                        title: deal.title,
-                        subtitle: deal.subtitle,
-                        image: deal.image,
-                        tag: deal.tag,
-                      ))
+                  .map(
+                    (deal) => _FeaturedHeroCard(
+                      title: deal.title,
+                      subtitle: deal.subtitle,
+                      image: deal.image,
+                      tag: deal.tag,
+                    ),
+                  )
                   .toList(),
             ),
           ),
@@ -518,8 +529,11 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Row(
               children: [
                 Expanded(
-                    child: Text('Browse by Category',
-                        style: textTheme.titleLarge)),
+                  child: Text(
+                    'Browse by Category',
+                    style: textTheme.titleLarge,
+                  ),
+                ),
                 TextButton(
                   onPressed: () => _scaffoldKey.currentState?.openDrawer(),
                   child: const Text('See all'),
@@ -535,37 +549,41 @@ class _HomeScreenState extends State<HomeScreen> {
           sliver: SliverToBoxAdapter(
             child: Column(
               children: [
-                Row(children: [
-                  Expanded(
-                    child: _CategoryCard(
-                      category: kNavTaxonomy[0],
-                      onTap: () => _scaffoldKey.currentState?.openDrawer(),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _CategoryCard(
+                        category: kNavTaxonomy[0],
+                        onTap: () => _scaffoldKey.currentState?.openDrawer(),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: _CategoryCard(
-                      category: kNavTaxonomy[1],
-                      onTap: () => _scaffoldKey.currentState?.openDrawer(),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _CategoryCard(
+                        category: kNavTaxonomy[1],
+                        onTap: () => _scaffoldKey.currentState?.openDrawer(),
+                      ),
                     ),
-                  ),
-                ]),
+                  ],
+                ),
                 const SizedBox(height: 8),
-                Row(children: [
-                  Expanded(
-                    child: _CategoryCard(
-                      category: kNavTaxonomy[2],
-                      onTap: () => _scaffoldKey.currentState?.openDrawer(),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _CategoryCard(
+                        category: kNavTaxonomy[2],
+                        onTap: () => _scaffoldKey.currentState?.openDrawer(),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: _CategoryCard(
-                      category: kNavTaxonomy[3],
-                      onTap: () => _scaffoldKey.currentState?.openDrawer(),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _CategoryCard(
+                        category: kNavTaxonomy[3],
+                        onTap: () => _scaffoldKey.currentState?.openDrawer(),
+                      ),
                     ),
-                  ),
-                ]),
+                  ],
+                ),
                 const SizedBox(height: 8),
                 _CategoryCard(
                   category: kNavTaxonomy[4],
@@ -600,12 +618,15 @@ class _HomeScreenState extends State<HomeScreen> {
           sliver: SliverToBoxAdapter(
             child: Row(
               children: [
-                Icon(Icons.local_fire_department_outlined,
-                    color: colorScheme.error, size: 20),
+                Icon(
+                  Icons.local_fire_department_outlined,
+                  color: colorScheme.error,
+                  size: 20,
+                ),
                 const SizedBox(width: 6),
                 Expanded(
-                    child: Text('Hot Right Now',
-                        style: textTheme.titleLarge)),
+                  child: Text('Hot Right Now', style: textTheme.titleLarge),
+                ),
                 TextButton(onPressed: () {}, child: const Text('See all')),
               ],
             ),
@@ -625,7 +646,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 return Card.filled(
                   clipBehavior: Clip.antiAlias,
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16)),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -640,7 +662,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           Positioned.fill(
                             child: ColoredBox(
-                              color: colorScheme.primary.withValues(alpha: 0.20),
+                              color: colorScheme.primary.withValues(
+                                alpha: 0.20,
+                              ),
                             ),
                           ),
                           Positioned(
@@ -649,7 +673,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: Chip(
                               label: Text(deal.tag),
                               labelStyle: textTheme.labelSmall?.copyWith(
-                                  color: colorScheme.onErrorContainer),
+                                color: colorScheme.onErrorContainer,
+                              ),
                               backgroundColor: colorScheme.errorContainer,
                               padding: EdgeInsets.zero,
                               materialTapTargetSize:
@@ -665,14 +690,19 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(deal.title,
-                                style: textTheme.titleSmall,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis),
+                            Text(
+                              deal.title,
+                              style: textTheme.titleSmall,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                             const SizedBox(height: 4),
-                            Text(deal.subtitle,
-                                style: textTheme.bodySmall?.copyWith(
-                                    color: colorScheme.onSurfaceVariant)),
+                            Text(
+                              deal.subtitle,
+                              style: textTheme.bodySmall?.copyWith(
+                                color: colorScheme.onSurfaceVariant,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -711,10 +741,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   Icon(category.icon, size: 20, color: colorScheme.primary),
                   const SizedBox(width: 8),
                   Expanded(
-                      child: Text(category.name,
-                          style: textTheme.titleLarge)),
-                  TextButton(
-                      onPressed: () {}, child: const Text('See all')),
+                    child: Text(category.name, style: textTheme.titleLarge),
+                  ),
+                  TextButton(onPressed: () {}, child: const Text('See all')),
                 ],
               ),
             ),
@@ -734,7 +763,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Card.outlined(
                       clipBehavior: Clip.antiAlias,
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12)),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                       child: InkWell(
                         onTap: () {},
                         child: Column(
@@ -758,12 +788,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                       borderRadius: BorderRadius.circular(4),
                                     ),
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 6, vertical: 2),
+                                      horizontal: 6,
+                                      vertical: 2,
+                                    ),
                                     child: Text(
                                       deal.price,
                                       style: textTheme.labelSmall?.copyWith(
-                                        color:
-                                            colorScheme.onSecondaryContainer,
+                                        color: colorScheme.onSecondaryContainer,
                                         fontWeight: FontWeight.w700,
                                       ),
                                     ),
@@ -773,8 +804,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             // CONTENT ZONE
                             Padding(
-                              padding:
-                                  const EdgeInsets.fromLTRB(12, 8, 12, 10),
+                              padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -788,7 +818,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                   Text(
                                     deal.subtitle,
                                     style: textTheme.bodySmall?.copyWith(
-                                        color: colorScheme.onSurfaceVariant),
+                                      color: colorScheme.onSurfaceVariant,
+                                    ),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                   ),
@@ -828,21 +859,25 @@ class _HomeScreenState extends State<HomeScreen> {
         onDestinationSelected: (i) => setState(() => _navIndex = i),
         destinations: const [
           NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home),
-              label: 'Home'),
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
+            label: 'Home',
+          ),
           NavigationDestination(
-              icon: Icon(Icons.explore_outlined),
-              selectedIcon: Icon(Icons.explore),
-              label: 'Explore'),
+            icon: Icon(Icons.explore_outlined),
+            selectedIcon: Icon(Icons.explore),
+            label: 'Explore',
+          ),
           NavigationDestination(
-              icon: Icon(Icons.calendar_today_outlined),
-              selectedIcon: Icon(Icons.calendar_today),
-              label: 'Bookings'),
+            icon: Icon(Icons.calendar_today_outlined),
+            selectedIcon: Icon(Icons.calendar_today),
+            label: 'Bookings',
+          ),
           NavigationDestination(
-              icon: Icon(Icons.person_outline),
-              selectedIcon: Icon(Icons.person),
-              label: 'Profile'),
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
         ],
       ),
       body: _navIndex == 0
@@ -850,8 +885,9 @@ class _HomeScreenState extends State<HomeScreen> {
           : Center(
               child: Text(
                 'Coming soon',
-                style: textTheme.bodyLarge
-                    ?.copyWith(color: colorScheme.onSurfaceVariant),
+                style: textTheme.bodyLarge?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
               ),
             ),
     );

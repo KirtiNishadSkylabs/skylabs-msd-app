@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'intro_screen.dart';
+import 'package:go_router/go_router.dart';
+import '../core/services/session_service.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -12,14 +13,16 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 2), () {
-      if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (_) => const IntroScreen()),
-        );
-      }
-    });
+    _navigate();
+  }
+
+  /// Shows the splash for at least 2s while the stored session is checked.
+  Future<void> _navigate() async {
+    final results = await Future.wait([
+      SessionService().initialRoute(),
+      Future<void>.delayed(const Duration(seconds: 2)),
+    ]);
+    if (mounted) context.go(results.first as String);
   }
 
   @override

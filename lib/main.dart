@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:msd/core/routing/router.dart';
+import 'package:msd/features/auth/bloc/auth_bloc.dart';
+import 'features/auth/model/repositories/auth_repository_impl.dart';
 import 'theme.dart';
-import 'screens/splash_screen.dart';
 
 void main() => runApp(const MyApp());
 
@@ -23,12 +26,20 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     final theme = _materialTheme ?? MaterialTheme(Theme.of(context).textTheme);
-    return MaterialApp(
-      title: 'MSD - MySpaDeal',
-      theme: theme.light(),
-      darkTheme: theme.dark(),
-      themeMode: ThemeMode.system,
-      home: const SplashScreen(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => AuthBloc(authRepository: AuthRepositoryImpl()),
+        ),
+      ],
+      child: MaterialApp.router(
+        title: 'MSD - MySpaDeal',
+        theme: theme.light(),
+        darkTheme: theme.dark(),
+        themeMode: ThemeMode.system,
+        routerConfig: AppRoutes.routes,
+        debugShowCheckedModeBanner: false,
+      ),
     );
   }
 }

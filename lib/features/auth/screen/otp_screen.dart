@@ -1,7 +1,19 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'home_screen.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/routing/routes_name.dart';
+import '../../../core/utils/validators.dart';
+import '../bloc/auth_bloc.dart';
+
+/// Route arguments for [OtpScreen] (passed via `GoRouter` `extra`).
+class OtpScreenArgs {
+  final String destination;
+  final bool isPhone;
+
+  const OtpScreenArgs({required this.destination, required this.isPhone});
+}
 
 class OtpScreen extends StatefulWidget {
   final String destination;
@@ -18,6 +30,7 @@ class OtpScreen extends StatefulWidget {
 }
 
 class _OtpScreenState extends State<OtpScreen> {
+  final _formKey = GlobalKey<FormState>();
   final TextEditingController _controller = TextEditingController();
   int _resendSeconds = 30;
   Timer? _resendTimer;
@@ -30,7 +43,7 @@ class _OtpScreenState extends State<OtpScreen> {
 
   void _startResendTimer() {
     _resendTimer?.cancel();
-    setState(() => _resendSeconds = 30);
+    setState(() => _resendSeconds = 10);
     _resendTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!mounted) {
         timer.cancel();
@@ -51,8 +64,52 @@ class _OtpScreenState extends State<OtpScreen> {
     super.dispose();
   }
 
+  void _verify() {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    FocusScope.of(context).unfocus();
+    context.read<AuthBloc>().add(
+      OnVerifyOtp(identifier: widget.destination, otp: _controller.text.trim()),
+    );
+  }
+
+  void _resend() {
+    _controller.clear();
+    _formKey.currentState?.reset();
+    context.read<AuthBloc>().add(OnLogin(identifier: widget.destination));
+  }
+
+  void _onStateChanged(BuildContext context, AuthState state) {
+    final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+    switch (state) {
+      case OtpVerified():
+        context.go(RoutesName.homeScreen);
+      case OtpVerifyError(:final message) || AuthError(:final message):
+        messenger.showSnackBar(SnackBar(content: Text(message)));
+      case AuthSuccess(:final response): // resend succeeded
+        _startResendTimer();
+        messenger.showSnackBar(SnackBar(content: Text(response.message)));
+      default:
+        break;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    return BlocConsumer<AuthBloc, AuthState>(
+      listener: _onStateChanged,
+      builder: (context, state) => _buildScaffold(
+        context,
+        isVerifying: state is OtpVerifyLoading,
+        isResending: state is AuthLoading,
+      ),
+    );
+  }
+
+  Widget _buildScaffold(
+    BuildContext context, {
+    required bool isVerifying,
+    required bool isResending,
+  }) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -69,7 +126,7 @@ class _OtpScreenState extends State<OtpScreen> {
               Align(
                 alignment: Alignment.centerLeft,
                 child: IconButton(
-                  onPressed: () => Navigator.pop(context),
+                  onPressed: () => context.pop(),
                   icon: const Icon(Icons.arrow_back_rounded),
                   tooltip: 'Back',
                 ),
@@ -132,8 +189,10 @@ class _OtpScreenState extends State<OtpScreen> {
                   ),
                   backgroundColor: colorScheme.secondaryContainer,
                   side: BorderSide.none,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                 ),
               ),
               const SizedBox(height: 40),
@@ -147,67 +206,81 @@ class _OtpScreenState extends State<OtpScreen> {
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(24),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text('Enter the code', style: textTheme.titleLarge),
-                      const SizedBox(height: 4),
-                      Text(
-                        'The code expires in a few minutes.',
-                        style: textTheme.bodyMedium?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text('Enter the code', style: textTheme.titleLarge),
+                        const SizedBox(height: 4),
+                        Text(
+                          'The code expires in a few minutes.',
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 20),
-                      TextField(
-                        controller: _controller,
-                        maxLength: 6,
-                        textAlign: TextAlign.center,
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                        ],
-                        style: textTheme.headlineMedium?.copyWith(
-                          letterSpacing: 20,
-                          fontWeight: FontWeight.w700,
-                        ),
-                        decoration: InputDecoration(
-                          counterText: '',
-                          filled: true,
-                          fillColor: colorScheme.surface,
-                          hintText: '••••••',
-                          hintStyle: textTheme.headlineMedium?.copyWith(
+                        const SizedBox(height: 20),
+                        TextFormField(
+                          controller: _controller,
+                          enabled: !isVerifying,
+                          maxLength: Validators.otpLength,
+                          textAlign: TextAlign.center,
+                          keyboardType: TextInputType.number,
+                          autocorrect: false,
+                          enableSuggestions: false,
+                          autovalidateMode: AutovalidateMode.onUserInteraction,
+                          validator: Validators.otp,
+                          onFieldSubmitted: (_) => _verify(),
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                          ],
+                          style: textTheme.headlineMedium?.copyWith(
                             letterSpacing: 20,
-                            color: colorScheme.outlineVariant,
+                            fontWeight: FontWeight.w700,
                           ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide:
-                                BorderSide(color: colorScheme.outline),
+                          decoration: InputDecoration(
+                            counterText: '',
+                            filled: true,
+                            fillColor: colorScheme.surface,
+                            hintText: '••••••',
+                            hintStyle: textTheme.headlineMedium?.copyWith(
+                              letterSpacing: 20,
+                              color: colorScheme.outlineVariant,
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide(
+                                color: colorScheme.outline,
+                              ),
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 24),
-                      FilledButton(
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size(double.infinity, 52),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                        const SizedBox(height: 24),
+                        FilledButton(
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size(double.infinity, 52),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
                           ),
+                          onPressed: isVerifying ? null : _verify,
+                          child: isVerifying
+                              ? const SizedBox.square(
+                                  dimension: 24,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2.5,
+                                  ),
+                                )
+                              : const Text(
+                                  'Verify & Continue',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    letterSpacing: 0.5,
+                                  ),
+                                ),
                         ),
-                        onPressed: () => Navigator.pushAndRemoveUntil(
-                          context,
-                          MaterialPageRoute(
-                              builder: (_) => const HomeScreen()),
-                          (route) => false,
-                        ),
-                        child: const Text(
-                          'Verify & Continue',
-                          style:
-                              TextStyle(fontSize: 16, letterSpacing: 0.5),
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -227,7 +300,9 @@ class _OtpScreenState extends State<OtpScreen> {
                   const SizedBox(width: 4),
                   TextButton(
                     onPressed:
-                        _resendSeconds == 0 ? _startResendTimer : null,
+                        _resendSeconds == 0 && !isResending && !isVerifying
+                        ? _resend
+                        : null,
                     child: Text(
                       _resendSeconds > 0
                           ? 'Resend in ${_resendSeconds}s'
