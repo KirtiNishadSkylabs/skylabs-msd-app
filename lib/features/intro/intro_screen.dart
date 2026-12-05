@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../core/routing/routes_name.dart';
-import '../core/services/session_service.dart';
+import '../../core/routing/routes_name.dart';
+import '../../core/services/session_service.dart';
 
 class _Slide {
   final IconData icon;

@@ -3,6 +3,18 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:msd/core/routing/router.dart';
 import 'package:msd/features/auth/bloc/auth_bloc.dart';
 import 'features/auth/model/repositories/auth_repository_impl.dart';
+import 'features/location/bloc/location_bloc.dart';
+import 'features/location/model/repositories/location_repository.dart';
+import 'features/location/model/repositories/location_repository_impl.dart';
+import 'features/categories/bloc/categories_bloc.dart';
+import 'features/deals/bloc/deals_bloc.dart';
+import 'features/products/bloc/products_bloc.dart';
+import 'features/categories/model/repositories/categories_repository.dart';
+import 'features/categories/model/repositories/categories_repository_impl.dart';
+import 'features/deals/model/repositories/deals_repository.dart';
+import 'features/deals/model/repositories/deals_repository_impl.dart';
+import 'features/products/model/repositories/products_repository.dart';
+import 'features/products/model/repositories/products_repository_impl.dart';
 import 'theme.dart';
 
 void main() => runApp(const MyApp());
@@ -26,19 +38,56 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     final theme = _materialTheme ?? MaterialTheme(Theme.of(context).textTheme);
-    return MultiBlocProvider(
+    return MultiRepositoryProvider(
       providers: [
-        BlocProvider(
-          create: (context) => AuthBloc(authRepository: AuthRepositoryImpl()),
+        RepositoryProvider<LocationRepository>(
+          create: (_) => LocationRepositoryImpl(),
+        ),
+        RepositoryProvider<CategoriesRepository>(
+          create: (_) => CategoriesRepositoryImpl(),
+        ),
+        RepositoryProvider<DealsRepository>(
+          create: (_) => DealsRepositoryImpl(),
+        ),
+        RepositoryProvider<ProductsRepository>(
+          create: (_) => ProductsRepositoryImpl(),
         ),
       ],
-      child: MaterialApp.router(
-        title: 'MSD - MySpaDeal',
-        theme: theme.light(),
-        darkTheme: theme.dark(),
-        themeMode: ThemeMode.system,
-        routerConfig: AppRoutes.routes,
-        debugShowCheckedModeBanner: false,
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (context) => AuthBloc(authRepository: AuthRepositoryImpl()),
+          ),
+          BlocProvider(
+            create: (context) => LocationBloc(
+              locationRepository: context.read<LocationRepository>(),
+            ),
+          ),
+          // Created lazily on first use, so categories load the first time any
+          // screen needs them and are then reused app-wide.
+          BlocProvider(
+            create: (context) => CategoriesBloc(
+              categoriesRepository: context.read<CategoriesRepository>(),
+            )..add(OnLoadCategories()),
+          ),
+          BlocProvider(
+            create: (context) =>
+                DealsBloc(dealsRepository: context.read<DealsRepository>()),
+          ),
+          BlocProvider(
+            create: (context) => ProductsBloc(
+              productsRepository: context.read<ProductsRepository>(),
+            ),
+          ),
+        ],
+        child: MaterialApp.router(
+          title: 'MSD - MySpaDeal',
+          theme: theme.light(),
+          darkTheme: theme.dark(),
+          themeMode: ThemeMode.system,
+          routerConfig: AppRoutes.routes,
+          debugShowCheckedModeBanner: false,
+        ),
       ),
     );
   }

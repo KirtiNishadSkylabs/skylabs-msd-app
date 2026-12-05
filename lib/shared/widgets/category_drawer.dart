@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/routing/routes_name.dart';
+import '../../core/widgets/app_dialog.dart';
 import '../../features/auth/bloc/auth_bloc.dart';
 import '../data/nav_taxonomy.dart';
 
@@ -193,25 +194,14 @@ class _LogoutTile extends StatelessWidget {
   const _LogoutTile();
 
   Future<void> _confirmAndLogout(BuildContext context) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        icon: const Icon(Icons.logout_rounded),
-        title: const Text(AppStrings.logoutTitle),
-        content: const Text(AppStrings.logoutMessage),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text(AppStrings.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Text(AppStrings.logout),
-          ),
-        ],
-      ),
+    final confirmed = await AppDialog.confirm(
+      context,
+      icon: Icons.logout_rounded,
+      title: AppStrings.logoutTitle,
+      message: AppStrings.logoutMessage,
+      confirmLabel: AppStrings.logout,
     );
-    if (confirmed == true && context.mounted) {
+    if (confirmed && context.mounted) {
       context.read<AuthBloc>().add(OnLogout());
     }
   }

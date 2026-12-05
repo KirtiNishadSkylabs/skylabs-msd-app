@@ -1,7 +1,13 @@
 class Endpoints {
   static const api = "/api/v1";
 
-  static const otp = "$api/auth/otp/request";
-  static const verifyOtp = "$api/auth/otp/verify";
-  static const logout = "$api/auth/logout";
+  static const auth = "$api/auth";
+  static const otp = "$auth/otp/request";
+  static const verifyOtp = "$auth/otp/verify";
+  static const logout = "$auth/logout";
+
+  static const catalog = "$api/catalog";
+  static const categories = "$catalog/categories";
+  static const deals = "$catalog/deals";
+  static const products = "$catalog/products";
 }

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/routing/routes_name.dart';
+import '../../../core/widgets/app_snackbar.dart';
 import '../../../core/utils/validators.dart';
 import '../bloc/auth_bloc.dart';
 
@@ -79,15 +80,14 @@ class _OtpScreenState extends State<OtpScreen> {
   }
 
   void _onStateChanged(BuildContext context, AuthState state) {
-    final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
     switch (state) {
       case OtpVerified():
         context.go(RoutesName.homeScreen);
       case OtpVerifyError(:final message) || AuthError(:final message):
-        messenger.showSnackBar(SnackBar(content: Text(message)));
+        AppSnackBar.show(context, message);
       case AuthSuccess(:final response): // resend succeeded
         _startResendTimer();
-        messenger.showSnackBar(SnackBar(content: Text(response.message)));
+        AppSnackBar.show(context, response.message);
       default:
         break;
     }

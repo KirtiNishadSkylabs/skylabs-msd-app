@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import '../core/routing/routes_name.dart';
-import '../shared/data/nav_taxonomy.dart';
-import '../shared/utils/deal_images.dart';
-import '../shared/widgets/category_drawer.dart';
+import '../../../core/routing/routes_name.dart';
+import '../../../core/widgets/location_listener.dart';
+import '../../../core/widgets/location_label.dart';
+import '../../location/bloc/location_bloc.dart';
+import '../../../shared/data/nav_taxonomy.dart';
+import '../../../shared/utils/deal_images.dart';
+import '../../../shared/widgets/category_drawer.dart';
 
 // ---------------------------------------------------------------------------
 // Hero carousel card — used by the Featured Deals CarouselView.weighted
@@ -229,6 +233,13 @@ class _HomeScreenState extends State<HomeScreen> {
     initialItem: 0,
   );
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
+  @override
+  void initState() {
+    super.initState();
+    // Detect the location used later to filter products.
+    context.read<LocationBloc>().add(OnFetchLocation());
+  }
 
   @override
   void dispose() {
@@ -461,6 +472,12 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
 
+        // Detected location (used to filter products)
+        const SliverPadding(
+          padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
+          sliver: SliverToBoxAdapter(child: LocationLabel()),
+        ),
+
         // Search bar — tapping navigates to search results
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
@@ -474,10 +491,10 @@ class _HomeScreenState extends State<HomeScreen> {
               trailing: [
                 IconButton(
                   icon: const Icon(Icons.tune_outlined),
-                  onPressed: () => context.push(RoutesName.searchResultsScreen),
+                  onPressed: () => context.push(RoutesName.searchScreen),
                 ),
               ],
-              onTap: () => context.push(RoutesName.searchResultsScreen),
+              onTap: () => context.push(RoutesName.searchScreen),
             ),
           ),
         ),
@@ -880,16 +897,18 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: _navIndex == 0
-          ? _buildHomeBody(colorScheme, theme)
-          : Center(
-              child: Text(
-                'Coming soon',
-                style: textTheme.bodyLarge?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
+      body: LocationListener(
+        child: _navIndex == 0
+            ? _buildHomeBody(colorScheme, theme)
+            : Center(
+                child: Text(
+                  'Coming soon',
+                  style: textTheme.bodyLarge?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
-            ),
+      ),
     );
   }
 }

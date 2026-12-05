@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/routing/routes_name.dart';
+import '../../../core/widgets/app_snackbar.dart';
 import '../../../core/utils/validators.dart';
 import 'otp_screen.dart';
 import '../bloc/auth_bloc.dart';
@@ -37,11 +38,10 @@ class _AuthScreenState extends State<AuthScreen> {
     // The OTP screen's "Resend" reuses OnLogin; ignore it while we're covered.
     if (ModalRoute.of(context)?.isCurrent == false) return;
 
-    final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
     if (state is AuthError) {
-      messenger.showSnackBar(SnackBar(content: Text(state.message)));
+      AppSnackBar.show(context, state.message);
     } else if (state is AuthSuccess) {
-      messenger.showSnackBar(SnackBar(content: Text(state.response.message)));
+      AppSnackBar.show(context, state.response.message);
       context.push(
         RoutesName.otpScreen,
         extra: OtpScreenArgs(destination: _identifier, isPhone: _usePhone),
