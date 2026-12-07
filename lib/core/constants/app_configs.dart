@@ -10,5 +10,10 @@ class AppConfigs {
   static const searchRadiusKm = 25;
   static const searchPanelGroupSize = 4;
   static const searchMinChars = 2;
+  static const filterMinRadiusKm = 5;
+  static const filterMaxRadiusKm = 100;
+  static const filterRadiusStepKm = 5;
+  static const filterMaxPrice = 5000.0;
+  static const filterPriceStep = 100.0;
   static const defaultPageSize = 12;
 }

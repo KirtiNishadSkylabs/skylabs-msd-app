@@ -8,6 +8,8 @@ class Endpoints {
 
   static const catalog = "$api/catalog";
   static const categories = "$catalog/categories";
+  static String categoryBySlug(String slug) =>
+      "$categories/${Uri.encodeComponent(slug)}";
   static const deals = "$catalog/deals";
   static const products = "$catalog/products";
 }

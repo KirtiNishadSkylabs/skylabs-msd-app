@@ -81,6 +81,22 @@ class CategoryDrawer extends StatelessWidget {
           ),
         ),
         _UtilityTile(icon: Icons.info_outline_rounded, label: 'About Us'),
+        _UtilityTile(
+          icon: Icons.widgets_outlined,
+          label: AppStrings.componentShowcase,
+          onTap: () {
+            Navigator.pop(context); // close the drawer first
+            context.push(RoutesName.showcaseScreen);
+          },
+        ),
+        _UtilityTile(
+          icon: Icons.style_outlined,
+          label: AppStrings.cardShowcase,
+          onTap: () {
+            Navigator.pop(context);
+            context.push(RoutesName.cardsShowcaseScreen);
+          },
+        ),
         _UtilityTile(icon: Icons.mail_outline_rounded, label: 'Contact'),
         _UtilityTile(icon: Icons.work_outline_rounded, label: 'Careers'),
         _UtilityTile(icon: Icons.privacy_tip_outlined, label: 'Privacy Policy'),
@@ -173,14 +189,15 @@ class _CategoryTile extends StatelessWidget {
 class _UtilityTile extends StatelessWidget {
   final IconData icon;
   final String label;
-  const _UtilityTile({required this.icon, required this.label});
+  final VoidCallback? onTap;
+  const _UtilityTile({required this.icon, required this.label, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
       leading: Icon(icon),
       title: Text(label, style: Theme.of(context).textTheme.bodyMedium),
-      onTap: () {},
+      onTap: onTap ?? () {},
       contentPadding: const EdgeInsets.symmetric(horizontal: 20),
       dense: true,
       visualDensity: VisualDensity.compact,
