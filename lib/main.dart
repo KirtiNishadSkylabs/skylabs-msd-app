@@ -15,6 +15,15 @@ import 'features/deals/model/repositories/deals_repository.dart';
 import 'features/deals/model/repositories/deals_repository_impl.dart';
 import 'features/products/model/repositories/products_repository.dart';
 import 'features/products/model/repositories/products_repository_impl.dart';
+import 'features/cart/bloc/cart_cubit.dart';
+import 'features/cart/model/repositories/cart_repository.dart';
+import 'features/cart/model/repositories/cart_repository_impl.dart';
+import 'features/wishlist/bloc/wishlist_cubit.dart';
+import 'features/wishlist/model/repositories/wishlist_repository.dart';
+import 'features/wishlist/model/repositories/wishlist_repository_impl.dart';
+import 'features/info/model/repositories/info_repository.dart';
+import 'features/info/model/repositories/info_repository_impl.dart';
+import 'shared/bloc/nav_counts_cubit.dart';
 import 'theme.dart';
 
 void main() => runApp(const MyApp());
@@ -52,6 +61,11 @@ class _MyAppState extends State<MyApp> {
         RepositoryProvider<ProductsRepository>(
           create: (_) => ProductsRepositoryImpl(),
         ),
+        RepositoryProvider<InfoRepository>(create: (_) => InfoRepositoryImpl()),
+        RepositoryProvider<CartRepository>(create: (_) => CartRepositoryImpl()),
+        RepositoryProvider<WishlistRepository>(
+          create: (_) => WishlistRepositoryImpl(),
+        ),
       ],
       child: MultiBlocProvider(
         providers: [
@@ -73,6 +87,21 @@ class _MyAppState extends State<MyApp> {
           BlocProvider(
             create: (context) =>
                 DealsBloc(dealsRepository: context.read<DealsRepository>()),
+          ),
+          BlocProvider(
+            create: (context) =>
+                CartCubit(cartRepository: context.read<CartRepository>()),
+          ),
+          BlocProvider(
+            create: (context) => NavCountsCubit(
+              cartRepository: context.read<CartRepository>(),
+              wishlistRepository: context.read<WishlistRepository>(),
+            ),
+          ),
+          BlocProvider(
+            create: (context) => WishlistCubit(
+              wishlistRepository: context.read<WishlistRepository>(),
+            ),
           ),
           BlocProvider(
             create: (context) => ProductsBloc(

@@ -1,8 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/constants/app_strings.dart';
 import '../../../core/routing/routes_name.dart';
+import '../../account/screens/account_tab.dart';
+import '../../cart/screens/cart_tab.dart';
+import '../../categories/screens/categories_tab.dart';
+import '../../wishlist/screens/wishlist_tab.dart';
+import '../../../core/widgets/count_badge.dart';
 import '../../../core/widgets/location_listener.dart';
+import '../../../shared/bloc/nav_counts_cubit.dart';
+import '../../cart/bloc/cart_cubit.dart';
+import '../../wishlist/bloc/wishlist_cubit.dart';
 import '../../../core/widgets/location_label.dart';
 import '../../location/bloc/location_bloc.dart';
 import '../../../shared/data/nav_taxonomy.dart';
@@ -218,8 +227,6 @@ class _SpaDealCategory {
   const _SpaDealCategory(this.name, this.icon, this.deals);
 }
 
-// ---------------------------------------------------------------------------
-
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -239,6 +246,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     // Detect the location used later to filter products.
     context.read<LocationBloc>().add(OnFetchLocation());
+    context.read<NavCountsCubit>().refresh();
   }
 
   @override
@@ -281,7 +289,6 @@ class _HomeScreenState extends State<HomeScreen> {
     ),
   ];
 
-  // Hot right now — compact carousel (d-6 to d-10)
   static final _hotDeals = [
     (
       title: 'Couples Retreat',
@@ -315,10 +322,6 @@ class _HomeScreenState extends State<HomeScreen> {
     ),
   ];
 
-  // Deals grouped by category — horizontal scrollable rows
-  // Category 0: global 0–3  → image indices 10–13 (d-11 to d-14)
-  // Category 1: global 4–7  → image indices 14, 0, 1, 2 (d-15, d-1, d-2, d-3)
-  // Category 2: global 8–11 → image indices 3–6 (d-4 to d-7)
   static final _dealCategories = [
     _SpaDealCategory('Massage Therapy', Icons.self_improvement_outlined, [
       _SpaDeal('Swedish Bliss', '60 min • Studio', kDealImages[10], r'$$'),
@@ -339,10 +342,6 @@ class _HomeScreenState extends State<HomeScreen> {
       _SpaDeal('Paraffin Wax', '45 min • Spa', kDealImages[6], r'$$'),
     ]),
   ];
-
-  // -------------------------------------------------------------------------
-  // Helper builders
-  // -------------------------------------------------------------------------
 
   String get _greeting {
     final h = DateTime.now().hour;
@@ -413,10 +412,6 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
-
-  // -------------------------------------------------------------------------
-  // Home body
-  // -------------------------------------------------------------------------
 
   Widget _buildHomeBody(ColorScheme colorScheme, ThemeData theme) {
     final textTheme = theme.textTheme;
@@ -859,7 +854,54 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // -------------------------------------------------------------------------
+  Widget _buildNavigationBar(NavCounts counts) {
+    return NavigationBar(
+      selectedIndex: _navIndex,
+      onDestinationSelected: (i) {
+        setState(() => _navIndex = i);
+        context.read<NavCountsCubit>().refresh();
+      },
+      destinations: [
+        const NavigationDestination(
+          icon: Icon(Icons.home_outlined),
+          selectedIcon: Icon(Icons.home),
+          label: AppStrings.navHome,
+        ),
+        const NavigationDestination(
+          icon: Icon(Icons.category_outlined),
+          selectedIcon: Icon(Icons.category),
+          label: AppStrings.navCategories,
+        ),
+        NavigationDestination(
+          icon: CountBadge(
+            count: counts.wishlist,
+            child: const Icon(Icons.favorite_border),
+          ),
+          selectedIcon: CountBadge(
+            count: counts.wishlist,
+            child: const Icon(Icons.favorite),
+          ),
+          label: AppStrings.navWishlist,
+        ),
+        NavigationDestination(
+          icon: CountBadge(
+            count: counts.cart,
+            child: const Icon(Icons.shopping_cart_outlined),
+          ),
+          selectedIcon: CountBadge(
+            count: counts.cart,
+            child: const Icon(Icons.shopping_cart),
+          ),
+          label: AppStrings.navCart,
+        ),
+        const NavigationDestination(
+          icon: Icon(Icons.person_outline),
+          selectedIcon: Icon(Icons.person),
+          label: AppStrings.navAccount,
+        ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -871,43 +913,29 @@ class _HomeScreenState extends State<HomeScreen> {
       key: _scaffoldKey,
       backgroundColor: colorScheme.surfaceContainerLowest,
       drawer: const CategoryDrawer(),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _navIndex,
-        onDestinationSelected: (i) => setState(() => _navIndex = i),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Home',
+      bottomNavigationBar: MultiBlocListener(
+        listeners: [
+          // Added to the cart / wishlist from anywhere: refresh the badges.
+          BlocListener<CartCubit, CartState>(
+            listener: (context, _) => context.read<NavCountsCubit>().refresh(),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.explore_outlined),
-            selectedIcon: Icon(Icons.explore),
-            label: 'Explore',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.calendar_today_outlined),
-            selectedIcon: Icon(Icons.calendar_today),
-            label: 'Bookings',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: 'Profile',
+          BlocListener<WishlistCubit, WishlistState>(
+            listener: (context, _) => context.read<NavCountsCubit>().refresh(),
           ),
         ],
+        child: BlocBuilder<NavCountsCubit, NavCounts>(
+          builder: (context, counts) => _buildNavigationBar(counts),
+        ),
       ),
+      // Wishlist / cart rebuild on each visit so they always show fresh data.
       body: LocationListener(
-        child: _navIndex == 0
-            ? _buildHomeBody(colorScheme, theme)
-            : Center(
-                child: Text(
-                  'Coming soon',
-                  style: textTheme.bodyLarge?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
+        child: switch (_navIndex) {
+          0 => _buildHomeBody(colorScheme, theme),
+          1 => const CategoriesTab(),
+          2 => const WishlistTab(),
+          3 => CartTab(onContinueBrowsing: () => setState(() => _navIndex = 0)),
+          _ => const AccountTab(),
+        },
       ),
     );
   }

@@ -11,5 +11,27 @@ class Endpoints {
   static String categoryBySlug(String slug) =>
       "$categories/${Uri.encodeComponent(slug)}";
   static const deals = "$catalog/deals";
+  static String dealBySlug(String slug) =>
+      "$deals/${Uri.encodeComponent(slug)}";
   static const products = "$catalog/products";
+  static String productBySlug(String slug) =>
+      "$products/${Uri.encodeComponent(slug)}";
+
+  static const aboutUs = "$catalog/about-us";
+  static const careers = "$catalog/careers";
+  static const pages = "$catalog/pages";
+  static const privacyPage = "$pages/privacy";
+  static const termsPage = "$pages/terms";
+
+  // Signed-in only: these need the access token.
+  static const cart = "$api/cart";
+  static const cartItems = "$cart/items";
+  static String cartItem(String itemId) => "$cartItems/$itemId";
+  static const wishlist = "$api/wishlist";
+  static String wishlistDeal(String dealId) => "$wishlist/$dealId";
+  static String wishlistProduct(String productId) =>
+      "$wishlist/product/$productId";
+  static String wishlistCheckDeal(String dealId) => "$wishlist/check/$dealId";
+  static String wishlistCheckProduct(String productId) =>
+      "$wishlist/check/product/$productId";
 }

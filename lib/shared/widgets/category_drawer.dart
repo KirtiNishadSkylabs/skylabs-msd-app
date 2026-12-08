@@ -80,7 +80,11 @@ class CategoryDrawer extends StatelessWidget {
             ),
           ),
         ),
-        _UtilityTile(icon: Icons.info_outline_rounded, label: 'About Us'),
+        _UtilityTile(
+          icon: Icons.info_outline_rounded,
+          label: AppStrings.aboutUs,
+          route: RoutesName.aboutUsScreen,
+        ),
         _UtilityTile(
           icon: Icons.widgets_outlined,
           label: AppStrings.componentShowcase,
@@ -98,9 +102,21 @@ class CategoryDrawer extends StatelessWidget {
           },
         ),
         _UtilityTile(icon: Icons.mail_outline_rounded, label: 'Contact'),
-        _UtilityTile(icon: Icons.work_outline_rounded, label: 'Careers'),
-        _UtilityTile(icon: Icons.privacy_tip_outlined, label: 'Privacy Policy'),
-        _UtilityTile(icon: Icons.gavel_rounded, label: 'Terms of Service'),
+        _UtilityTile(
+          icon: Icons.work_outline_rounded,
+          label: AppStrings.careers,
+          route: RoutesName.careersScreen,
+        ),
+        _UtilityTile(
+          icon: Icons.privacy_tip_outlined,
+          label: AppStrings.privacyPolicy,
+          route: RoutesName.privacyScreen,
+        ),
+        _UtilityTile(
+          icon: Icons.gavel_rounded,
+          label: AppStrings.termsOfService,
+          route: RoutesName.termsScreen,
+        ),
         _UtilityTile(
           icon: Icons.accessibility_new_rounded,
           label: 'Accessibility Statement',
@@ -190,14 +206,29 @@ class _UtilityTile extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback? onTap;
-  const _UtilityTile({required this.icon, required this.label, this.onTap});
+
+  /// Closes the drawer, then pushes this route (ignored when [onTap] is set).
+  final String? route;
+  const _UtilityTile({
+    required this.icon,
+    required this.label,
+    this.onTap,
+    this.route,
+  });
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
       leading: Icon(icon),
       title: Text(label, style: Theme.of(context).textTheme.bodyMedium),
-      onTap: onTap ?? () {},
+      onTap:
+          onTap ??
+          (route == null
+              ? () {}
+              : () {
+                  Navigator.pop(context);
+                  context.push(route!);
+                }),
       contentPadding: const EdgeInsets.symmetric(horizontal: 20),
       dense: true,
       visualDensity: VisualDensity.compact,
