@@ -256,14 +256,24 @@ class _OtpScreenState extends State<OtpScreen> {
                           ),
                         ),
                         const SizedBox(height: 24),
-                        FilledButton(
-                          style: FilledButton.styleFrom(
-                            minimumSize: const Size(double.infinity, 52),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                        // Disabled until the whole code has been typed.
+                        ValueListenableBuilder<TextEditingValue>(
+                          valueListenable: _controller,
+                          builder: (context, value, child) => FilledButton(
+                            style: FilledButton.styleFrom(
+                              minimumSize: const Size(double.infinity, 52),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
                             ),
+                            onPressed:
+                                isVerifying ||
+                                    value.text.trim().length !=
+                                        Validators.otpLength
+                                ? null
+                                : _verify,
+                            child: child,
                           ),
-                          onPressed: isVerifying ? null : _verify,
                           child: isVerifying
                               ? const SizedBox.square(
                                   dimension: 24,

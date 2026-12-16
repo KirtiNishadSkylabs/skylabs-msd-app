@@ -14,6 +14,7 @@ import '../../../shared/models/saved_item.dart';
 import '../../../shared/utils/action_feedback.dart';
 import '../../../shared/widgets/saved_items_view.dart';
 import '../../wishlist/model/repositories/wishlist_repository.dart';
+import '../../checkout/screens/checkout_screen.dart';
 import '../model/repositories/cart_repository.dart';
 
 /// Cart tab: selectable items with quantity controls, and an order summary.
@@ -170,7 +171,12 @@ class _CartBodyState extends State<_CartBody> {
           subtotal: subtotal,
           onCheckout: selected.isEmpty
               ? null
-              : () => _report(const ActionOutcome.ok(AppStrings.checkoutSoon)),
+              : () => context.push(
+                  RoutesName.checkoutScreen,
+                  extra: CheckoutArgs([
+                    for (final i in selected) CheckoutLine(i, _quantity(i)),
+                  ]),
+                ),
           onContinueBrowsing: widget.onContinueBrowsing,
         ),
       ],

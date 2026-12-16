@@ -9,6 +9,7 @@ import '../../../../core/services/api_base_client.dart';
 import '../../../../core/services/api_call.dart';
 import '../../../../core/services/local_storage.dart';
 import '../../../../core/services/session_service.dart';
+import '../../../../core/services/token_refresher.dart';
 import '../auth_model.dart';
 import 'auth_repository.dart';
 
@@ -36,10 +37,24 @@ class AuthRepositoryImpl implements AuthRepository {
     required String identifier,
     required String otp,
   }) async {
-    final result = await _post(Endpoints.verifyOtp, {
-      'identifier': identifier,
-      'otp': otp,
-    }, VerifyOtpResponseModel.fromJson);
+    // The refresh token comes back as an HttpOnly `Set-Cookie`, so the
+    // response headers are read here, before they are lost.
+    String? refreshToken;
+    final result = await safeApiCall(
+      () async {
+        final res = await _dio.post(
+          Endpoints.verifyOtp,
+          data: {'identifier': identifier, 'otp': otp},
+        );
+        refreshToken = TokenRefresher.cookieValue(
+          res.headers['set-cookie'],
+          TokenRefresher.refreshCookie,
+        );
+        return res;
+      },
+      (json) =>
+          VerifyOtpResponseModel.fromJson(json['data'] as Map<String, dynamic>),
+    );
 
     return result.match((failure) async => Left(failure), (response) async {
       try {
@@ -47,6 +62,10 @@ class AuthRepositoryImpl implements AuthRepository {
           StorageKeys.accessToken,
           response.accessToken,
         );
+        final rt = refreshToken;
+        if (rt != null) {
+          await _storage.saveString(StorageKeys.refreshToken, rt);
+        }
         // await _storage.saveStringList(StorageKeys.roles, response.user.roles);
         return Right(response);
       } catch (_) {

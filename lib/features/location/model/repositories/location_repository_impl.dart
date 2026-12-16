@@ -161,7 +161,7 @@ class LocationRepositoryImpl implements LocationRepository {
       return Right(places);
     } on DioException catch (e) {
       return Left(ExceptionHandler.handle(e));
-    } catch (_) {
+    } catch (e) {
       return const Left(UnknownFailure(AppStrings.placeNotFound));
     }
   }
@@ -170,6 +170,9 @@ class LocationRepositoryImpl implements LocationRepository {
   Future<UserLocation?> getSavedLocation() async => UserLocation.tryDecode(
     await _storage.getString(StorageKeys.userLocation),
   );
+
+  @override
+  Future<void> saveLocation(UserLocation location) => _save(location);
 
   Future<void> _save(UserLocation location) =>
       _storage.saveString(StorageKeys.userLocation, location.encode());

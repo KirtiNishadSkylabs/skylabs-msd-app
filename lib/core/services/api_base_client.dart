@@ -2,8 +2,11 @@ import 'package:dio/dio.dart';
 import 'package:msd/core/constants/app_configs.dart';
 import 'package:msd/core/constants/storage_keys.dart';
 
+import 'package:msd/core/constants/endpoints.dart';
+
 import 'local_storage.dart';
 import 'session_service.dart';
+import 'token_refresher.dart';
 
 class ApiBaseClient {
   ApiBaseClient._();
@@ -43,7 +46,26 @@ class ApiBaseClient {
         onResponse: (response, handler) {
           return handler.next(response);
         },
-        onError: (error, handler) {
+        onError: (error, handler) async {
+          // The server rejected the access token (e.g. revoked): refresh it
+          // once and replay the request.
+          final req = error.requestOptions;
+          final canRetry =
+              error.response?.statusCode == 401 &&
+              req.extra['retried'] != true &&
+              !req.path.startsWith(Endpoints.auth);
+          if (canRetry) {
+            final token = await TokenRefresher.refresh();
+            if (token != null) {
+              req.extra['retried'] = true;
+              req.headers['Authorization'] = 'Bearer $token';
+              try {
+                return handler.resolve(await dio.fetch(req));
+              } on DioException catch (e) {
+                return handler.next(e);
+              }
+            }
+          }
           return handler.next(error);
         },
       ),

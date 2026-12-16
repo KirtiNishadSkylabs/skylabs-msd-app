@@ -7,16 +7,16 @@ enum NavColorRole { primary, secondary, tertiary }
 
 extension NavColorRoleX on NavColorRole {
   Color containerColor(ColorScheme cs) => switch (this) {
-        NavColorRole.primary => cs.primaryContainer,
-        NavColorRole.secondary => cs.secondaryContainer,
-        NavColorRole.tertiary => cs.tertiaryContainer,
-      };
+    NavColorRole.primary => cs.primaryContainer,
+    NavColorRole.secondary => cs.secondaryContainer,
+    NavColorRole.tertiary => cs.tertiaryContainer,
+  };
 
   Color onContainerColor(ColorScheme cs) => switch (this) {
-        NavColorRole.primary => cs.onPrimaryContainer,
-        NavColorRole.secondary => cs.onSecondaryContainer,
-        NavColorRole.tertiary => cs.onTertiaryContainer,
-      };
+    NavColorRole.primary => cs.onPrimaryContainer,
+    NavColorRole.secondary => cs.onSecondaryContainer,
+    NavColorRole.tertiary => cs.onTertiaryContainer,
+  };
 }
 
 class NavItem {
@@ -164,9 +164,7 @@ const kNavTaxonomy = <NavCategory>[
         NavItem('Health Coach'),
         NavItem('Prenatal / Perinatal Care'),
       ]),
-      NavGroup('Movement & Mindfulness', [
-        NavItem('Yoga'),
-      ]),
+      NavGroup('Movement & Mindfulness', [NavItem('Yoga')]),
     ],
   ),
 ];

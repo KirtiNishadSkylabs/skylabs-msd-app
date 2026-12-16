@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'skeleton.dart';
+
 /// Network (or bundled `assets/...`) image with a loading placeholder and an
 /// icon fallback on error / null.
 ///
@@ -20,6 +22,9 @@ class AppNetworkImage extends StatelessWidget {
   /// Decode the image at most this many pixels wide.
   final int? cacheWidth;
 
+  /// Shows a shimmer, not an icon, while the image downloads.
+  final bool shimmer;
+
   const AppNetworkImage({
     super.key,
     required this.url,
@@ -29,6 +34,7 @@ class AppNetworkImage extends StatelessWidget {
     this.borderRadius,
     this.semanticLabel,
     this.cacheWidth,
+    this.shimmer = false,
   });
 
   static bool _isAsset(String url) => url.startsWith('assets/');
@@ -66,6 +72,8 @@ class AppNetworkImage extends StatelessWidget {
         excludeFromSemantics: decorative,
         loadingBuilder: (context, child, progress) => progress == null
             ? child
+            : shimmer
+            ? const Shimmer(child: SkeletonBox(radius: 0))
             : placeholder(Icons.hourglass_empty_rounded),
         errorBuilder: (_, _, _) => placeholder(Icons.broken_image_outlined),
       );

@@ -10,6 +10,14 @@ import '../../features/auth/screen/otp_screen.dart';
 import '../../features/search/screen/search_screen.dart';
 import '../../features/detail/screens/catalog_detail_screens.dart';
 import '../../features/splash/splash_screen.dart';
+import '../../features/checkout/screens/checkout_screen.dart';
+import '../../features/checkout/screens/payment_screen.dart';
+import '../../features/cart/screens/cart_screen.dart';
+import '../../features/wishlist/screens/wishlist_screen.dart';
+import '../../features/account/screens/account_tab.dart';
+import '../../features/account/screens/orders_screen.dart';
+import '../../features/account/screens/profile_screen.dart';
+import '../../features/account/screens/support_screen.dart';
 import '../../features/info/screens/about_us_screen.dart';
 import '../../features/info/screens/careers_screen.dart';
 import '../../features/info/screens/legal_page_screen.dart';
@@ -51,6 +59,45 @@ class AppRoutes {
         path: RoutesName.searchScreen,
         builder: (_, state) =>
             SearchScreen(category: state.extra as SearchCategoryArgs?),
+      ),
+      GoRoute(
+        path: RoutesName.checkoutScreen,
+        builder: (_, state) => CheckoutScreen(
+          lines: (state.extra as CheckoutArgs?)?.lines ?? const [],
+        ),
+      ),
+      GoRoute(
+        path: RoutesName.paymentScreen,
+        redirect: (_, state) =>
+            state.extra is PaymentArgs ? null : RoutesName.homeScreen,
+        builder: (_, state) {
+          final args = state.extra as PaymentArgs;
+          return PaymentScreen(order: args.order, lines: args.lines);
+        },
+      ),
+      GoRoute(
+        path: RoutesName.cartScreen,
+        builder: (_, _) => const CartScreen(),
+      ),
+      GoRoute(
+        path: RoutesName.wishlistScreen,
+        builder: (_, _) => const WishlistScreen(),
+      ),
+      GoRoute(
+        path: RoutesName.accountScreen,
+        builder: (_, _) => const AccountScreen(),
+      ),
+      GoRoute(
+        path: RoutesName.profileScreen,
+        builder: (_, _) => const ProfileScreen(),
+      ),
+      GoRoute(
+        path: RoutesName.ordersScreen,
+        builder: (_, _) => const OrdersScreen(),
+      ),
+      GoRoute(
+        path: RoutesName.supportScreen,
+        builder: (_, _) => const SupportScreen(),
       ),
       GoRoute(
         path: RoutesName.dealDetailScreen,

@@ -19,4 +19,7 @@ abstract class LocationRepository {
   Future<Either<Failure, List<UserLocation>>> searchPlaces(String query);
 
   Future<UserLocation?> getSavedLocation();
+
+  /// Remembers [location] as the user's own choice.
+  Future<void> saveLocation(UserLocation location);
 }

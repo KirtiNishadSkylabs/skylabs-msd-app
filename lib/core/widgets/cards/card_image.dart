@@ -11,12 +11,16 @@ class CardImage extends StatelessWidget {
   final BorderRadius? borderRadius;
   final BoxFit fit;
 
+  /// Shimmer while the image downloads.
+  final bool shimmer;
+
   const CardImage({
     super.key,
     required this.url,
     this.alt,
     this.borderRadius,
     this.fit = BoxFit.cover,
+    this.shimmer = false,
   });
 
   @override
@@ -28,6 +32,7 @@ class CardImage extends StatelessWidget {
         semanticLabel: alt,
         borderRadius: borderRadius,
         fit: fit,
+        shimmer: shimmer,
         width: constraints.hasBoundedWidth ? constraints.maxWidth : null,
         height: constraints.hasBoundedHeight ? constraints.maxHeight : null,
         cacheWidth: constraints.hasBoundedWidth

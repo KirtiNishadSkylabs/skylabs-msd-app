@@ -1,4 +1,3 @@
-// Top-level go_router paths must start with "/".
 class RoutesName {
   static const splashScreen = "/";
   static const introScreen = "/intro-screen";
@@ -6,6 +5,14 @@ class RoutesName {
   static const otpScreen = "/otp-screen";
   static const homeScreen = "/home-screen";
   static const searchScreen = "/search-screen";
+  static const paymentScreen = "/payment";
+  static const checkoutScreen = "/checkout";
+  static const cartScreen = "/cart";
+  static const wishlistScreen = "/wishlist";
+  static const accountScreen = "/account";
+  static const profileScreen = "/account/profile";
+  static const ordersScreen = "/account/orders";
+  static const supportScreen = "/account/support";
   static const dealDetailScreen = "/deals/:slug";
   static const productDetailScreen = "/products/:slug";
   static String dealDetail(String slug) =>

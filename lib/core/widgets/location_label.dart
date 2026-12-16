@@ -16,7 +16,10 @@ String describeLocation(LocationState state) => switch (state) {
 /// Shows the user's location ("City, Region") from [LocationBloc].
 /// Reusable on any screen that needs to display the current location.
 class LocationLabel extends StatelessWidget {
-  const LocationLabel({super.key});
+  /// When set, the whole row is tappable (e.g. to change the location).
+  final VoidCallback? onTap;
+
+  const LocationLabel({super.key, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +28,7 @@ class LocationLabel extends StatelessWidget {
 
     return BlocBuilder<LocationBloc, LocationState>(
       builder: (context, state) {
-        return Row(
+        final row = Row(
           children: [
             Icon(
               Icons.location_on_outlined,
@@ -43,7 +46,26 @@ class LocationLabel extends StatelessWidget {
                 ),
               ),
             ),
+            if (onTap != null)
+              Icon(
+                Icons.keyboard_arrow_down_rounded,
+                size: 20,
+                color: colorScheme.onSurfaceVariant,
+              ),
           ],
+        );
+        if (onTap == null) return row;
+        return Semantics(
+          button: true,
+          label: AppStrings.changeLocationTitle,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(8),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: row,
+            ),
+          ),
         );
       },
     );

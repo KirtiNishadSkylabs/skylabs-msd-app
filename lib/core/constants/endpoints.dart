@@ -5,11 +5,25 @@ class Endpoints {
   static const otp = "$auth/otp/request";
   static const verifyOtp = "$auth/otp/verify";
   static const logout = "$auth/logout";
+  static const csrf = "$auth/csrf";
+  static const refresh = "$auth/refresh";
+
+  // Signed-in only: the current user (name, phone, email, address).
+  static const me = "$api/rbac/users/me";
+  static const dashboardSummary = "$api/customer/dashboard-summary";
+  static const support = "$api/customer/support";
+  static const myOrders = "$api/orders/me";
+
+  static const checkoutOrder = "$api/orders/checkout";
+  static String payOrder(String orderId) =>
+      "$api/orders/me/${Uri.encodeComponent(orderId)}/pay";
 
   static const catalog = "$api/catalog";
   static const categories = "$catalog/categories";
   static String categoryBySlug(String slug) =>
       "$categories/${Uri.encodeComponent(slug)}";
+  static const homeHero = "$catalog/home-hero";
+  static const homeTagSections = "$catalog/home-tag-sections";
   static const deals = "$catalog/deals";
   static String dealBySlug(String slug) =>
       "$deals/${Uri.encodeComponent(slug)}";

@@ -18,8 +18,8 @@ class CatalogCardActions extends StatelessWidget {
   final Widget Function(
     BuildContext context, {
     required VoidCallback onTap,
-    required VoidCallback onAddToCart,
-    required VoidCallback onFavorite,
+    required Future<void> Function() onAddToCart,
+    required Future<void> Function() onFavorite,
     required bool isFavorite,
   })
   builder;

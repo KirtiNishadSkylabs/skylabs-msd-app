@@ -39,6 +39,22 @@ class Formatters {
     return '${hour.toString().padLeft(2, '0')}:${parts[1]} ${h < 12 ? 'AM' : 'PM'}';
   }
 
+  static const _months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  ];
+
+  /// 2026-12-15 -> "15 Dec 2026"; null -> empty string.
+  static String date(DateTime? d) =>
+      d == null ? '' : '${d.day} ${_months[d.month - 1]} ${d.year}';
+
+  /// "out_for_delivery" / "PENDING" -> "Out for delivery" / "Pending".
+  static String statusLabel(String status) {
+    final words = status.replaceAll(RegExp(r'[_\-\s]+'), ' ').trim();
+    if (words.isEmpty) return '';
+    return words[0].toUpperCase() + words.substring(1).toLowerCase();
+  }
+
   /// 16 -> "-16%"; null -> empty string.
   static String discount(int? percent) => percent == null ? '' : '-$percent%';
 

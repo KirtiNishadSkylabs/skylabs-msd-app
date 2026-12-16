@@ -3,6 +3,7 @@ import 'dart:convert';
 import '../constants/storage_keys.dart';
 import '../routing/routes_name.dart';
 import 'local_storage.dart';
+import 'token_refresher.dart';
 
 /// Decides where the app starts, based on what is stored on the device.
 class SessionService {
@@ -11,16 +12,22 @@ class SessionService {
   SessionService({LocalStorage? storage})
     : _storage = storage ?? LocalStorage();
 
-  /// Logged in = a stored access token that has not expired yet.
-  /// An expired token is removed (the API has no refresh endpoint yet).
+  /// Logged in = a valid access token. When it is missing or expired, the
+  /// stored refresh token is used to get a new one; only if that fails too is
+  /// the session cleared.
   Future<bool> isLoggedIn() async {
     final token = await _storage.getString(StorageKeys.accessToken);
-    if (token == null || token.isEmpty) return false;
-    if (_isExpired(token)) {
-      await clear();
-      return false;
-    }
-    return true;
+    if (token != null && token.isNotEmpty && !_isExpired(token)) return true;
+
+    final refreshed = await TokenRefresher.refresh(storage: _storage);
+    if (refreshed != null) return true;
+
+    // Offline with a refresh token: keep the session for the next attempt.
+    final refreshToken = await _storage.getString(StorageKeys.refreshToken);
+    if (refreshToken != null && refreshToken.isNotEmpty) return false;
+
+    await clear();
+    return false;
   }
 
   Future<bool> hasSeenIntro() async =>
@@ -39,6 +46,7 @@ class SessionService {
   /// Removes the stored session (use for logout). Keeps the "intro seen" flag.
   Future<void> clear() async {
     await _storage.remove(StorageKeys.accessToken);
+    await _storage.remove(StorageKeys.refreshToken);
     await _storage.remove(StorageKeys.roles);
   }
 

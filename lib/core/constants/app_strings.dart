@@ -8,6 +8,12 @@ class AppStrings {
   static const phoneInvalid = 'Enter a valid 10-digit mobile number';
   static const otpRequired = 'Please enter the 6-digit code';
   static const otpInvalid = 'The code must be 6 digits';
+  static const nameRequired = 'Please enter your full name';
+  static const addressRequired = 'Please enter your address';
+  static const stateRequired = 'Please select your state';
+  static const cityRequired = 'Please enter your city';
+  static const pincodeRequired = 'Please enter your pincode';
+  static const pincodeInvalid = 'Enter a valid 6-digit pincode';
   static const sessionSaveFailed =
       'Could not save your session. Please try again.';
 
@@ -119,7 +125,29 @@ class AppStrings {
       '${reviews == null ? '' : ', $reviews reviews'}';
   static String reviewCount(int n) => '$n reviews';
   static String offerActions(String title) => 'Actions for $title';
+  static const loading = 'Loading';
   static const tagNew = 'New';
+  static const tagProduct = 'Product';
+  static const heroTitle = 'Spa, massage and beauty \ndeals near you';
+  static const heroSubtitle =
+      'Book verified spas and therapists in your city. Pay less and get '
+      'instant confirmation.';
+  static const featuredOffers = 'Featured offers';
+  static String heroSlideOf(int page, int count) => 'Slide $page of $count';
+  static const previousSlide = 'Previous slide';
+  static const nextSlide = 'Next slide';
+  static const howItWorks = 'How it works';
+  static const howItWorksSubtitle =
+      'Book a spa, massage or beauty treatment in three steps.';
+  static const stepFindTitle = 'Find';
+  static const stepFindBody =
+      'Search or browse verified spas and therapists near you.';
+  static const stepBookTitle = 'Book';
+  static const stepBookBody =
+      'Pick a deal and a time, then pay securely with Razorpay.';
+  static const stepRelaxTitle = 'Relax';
+  static const stepRelaxBody =
+      'Get instant confirmation and enjoy your treatment.';
   static const tagDeal = 'Deal';
   static const tagHot = 'Hot';
   static const tagExpireSoon = 'Expire soon';
@@ -132,7 +160,6 @@ class AppStrings {
   static String noDealsWithin(int km) => 'No deals within $km km';
   static const chooseLocation = 'Choose location';
   static const noPlacesFound = 'No places found';
-  static const back = 'Back';
   static String subcategoryOf(String parent) => 'in $parent';
 
   // Errors
@@ -155,13 +182,14 @@ class AppStrings {
   static const categoriesEmpty = 'No categories available';
   static String subcategoriesCount(int n) =>
       n == 1 ? '1 sub-category' : '$n sub-categories';
+  static const dealsByCategory = 'Deals by category';
+  static const seeAll = 'See all';
+  static String treatments = "treatments";
   static const wishlistEmpty = 'Your wishlist is empty';
   static const wishlistEmptyHint =
       'Tap the heart on any deal or product to save it here.';
   static const cartEmpty = 'Your cart is empty';
   static const cartEmptyHint = 'Items you add to your cart will show up here.';
-  static const accountComingSoon =
-      'Your account details will appear here soon.';
   static String quantityLabel(int n) => 'Qty: $n';
   static const remove = 'Remove';
   static const dealBadge = 'Deal';
@@ -175,6 +203,52 @@ class AppStrings {
   static const proceedToCheckout = 'Proceed to Checkout';
   static const continueBrowsing = 'Continue Browsing';
   static const checkoutSoon = 'Checkout is coming soon';
+
+  // Checkout
+  static const checkoutTitle = 'Checkout';
+  static const stepYourDetails = 'Your Details';
+  static const stepPayment = 'Payment';
+  static const checkoutIntro =
+      'Enter your contact and delivery information to continue.';
+  static const fieldFullName = 'Full Name*';
+  static const fieldMobile = 'Mobile Number*';
+  static const fieldEmail = 'Email Address*';
+  static const fieldAddress = 'Address*';
+  static const fieldState = 'State*';
+  static const fieldCity = 'City*';
+  static const fieldPincode = 'Pincode*';
+  static const backToCart = 'Back to cart';
+  static const continueLabel = 'Continue';
+  static const paymentSoon = 'Payment is coming soon';
+  static const profileLoadFailed =
+      'Could not load your saved details. You can fill the form in yourself.';
+  static const checkoutEmpty = 'No items selected for checkout';
+  static const paymentTitle = 'Payment Details';
+  static const paymentIntro = 'Choose how you want to pay for this order.';
+  static const deliveringTo = 'Delivering to';
+  static const editDetails = 'Edit details';
+  static const paymentMethod = 'Payment method';
+  static const payOnline = 'Online payment';
+  static const payOnlineHint = 'Razorpay: UPI, card or net banking';
+  static const payCod = 'Cash on delivery';
+  static const payCodHint = 'Pay when your order arrives';
+  static String payingTo(String amount, String? vendor) => vendor == null
+      ? "You're paying $amount."
+      : "You're paying $amount to $vendor.";
+  static String payAmount(String amount) => 'Pay $amount';
+  static const placeOrder = 'Place order';
+  static const codUnavailable =
+      'Cash on delivery is not available yet. Please pay online.';
+  static const back = 'Back';
+  static const razorpayNote =
+      "Razorpay handles the payment. Card, UPI and net banking details never reach MSD's servers.";
+  static const creatingOrder = 'Creating your order…';
+  static const orderPlaced = 'Order placed successfully';
+  static const paymentSuccess = 'Payment successful';
+  static const paymentFailed = 'Payment failed. Please try again.';
+  static const paymentCancelled = 'Payment cancelled';
+  static const paymentUnavailable =
+      'Online payment could not be started. Please try again.';
   static const selectItem = 'Select item';
   static const openItem = 'Open details';
   static const movedToWishlist = 'Moved to wishlist';
@@ -193,4 +267,43 @@ class AppStrings {
   static const noOpenPositions =
       'There are no open positions right now. Please check back soon.';
   static String lastUpdated(String date) => 'Last updated $date';
+
+  // Account
+  static const accountTitle = 'My account';
+  static const statDeals = 'Deals';
+  static const statPurchased = 'Purchased';
+  static const accountSectionActivity = 'Activity';
+  static const accountSectionHelp = 'Help';
+  static const myProfile = 'My profile';
+  static const myProfileHint = 'Contact and delivery details';
+  static const myOrders = 'My orders';
+  static const myOrdersHint = 'Track and review your purchases';
+  static const support = 'Support';
+  static const supportHint = 'Ask us about an order or your account';
+  static const memberSinceLabel = 'Member since';
+  static const profileContact = 'Contact';
+  static const profileAddress = 'Delivery address';
+  static const profileName = 'Name';
+  static const profilePhone = 'Mobile number';
+  static const profileEmail = 'Email';
+  static const notProvided = 'Not provided';
+  static const noAddressYet =
+      'No delivery address saved yet. You can add one at checkout.';
+  static const ordersEmpty = 'No orders yet';
+  static const ordersEmptyHint =
+      'Once you place an order, it will show up here.';
+  static String orderShortId(String id) =>
+      '#${(id.length > 8 ? id.substring(0, 8) : id).toUpperCase()}';
+  static String orderItemsCount(int n) => n == 1 ? '1 item' : '$n items';
+  static const supportIntro =
+      'Send us a question about an order, a booking or your account. '
+      'Your request reaches our support team with your account details.';
+  static const supportNewRequest = 'New request';
+  static const supportSubject = 'Subject*';
+  static const supportMessage = 'Message*';
+  static const supportSend = 'Send request';
+  static const supportSending = 'Sending…';
+  static const supportSubjectRequired = 'Please enter a subject';
+  static const supportMessageRequired = 'Please enter your message';
+  static const supportSent = 'Request sent. We will get back to you soon.';
 }

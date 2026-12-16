@@ -8,6 +8,10 @@ import 'features/location/model/repositories/location_repository.dart';
 import 'features/location/model/repositories/location_repository_impl.dart';
 import 'features/categories/bloc/categories_bloc.dart';
 import 'features/deals/bloc/deals_bloc.dart';
+import 'features/home/bloc/home_hero_bloc.dart';
+import 'features/home/bloc/home_sections_bloc.dart';
+import 'features/home/model/repositories/home_repository.dart';
+import 'features/home/model/repositories/home_repository_impl.dart';
 import 'features/products/bloc/products_bloc.dart';
 import 'features/categories/model/repositories/categories_repository.dart';
 import 'features/categories/model/repositories/categories_repository_impl.dart';
@@ -16,11 +20,15 @@ import 'features/deals/model/repositories/deals_repository_impl.dart';
 import 'features/products/model/repositories/products_repository.dart';
 import 'features/products/model/repositories/products_repository_impl.dart';
 import 'features/cart/bloc/cart_cubit.dart';
+import 'features/checkout/model/repositories/checkout_repository.dart';
+import 'features/checkout/model/repositories/checkout_repository_impl.dart';
 import 'features/cart/model/repositories/cart_repository.dart';
 import 'features/cart/model/repositories/cart_repository_impl.dart';
 import 'features/wishlist/bloc/wishlist_cubit.dart';
 import 'features/wishlist/model/repositories/wishlist_repository.dart';
 import 'features/wishlist/model/repositories/wishlist_repository_impl.dart';
+import 'features/account/model/repositories/account_repository.dart';
+import 'features/account/model/repositories/account_repository_impl.dart';
 import 'features/info/model/repositories/info_repository.dart';
 import 'features/info/model/repositories/info_repository_impl.dart';
 import 'shared/bloc/nav_counts_cubit.dart';
@@ -58,11 +66,18 @@ class _MyAppState extends State<MyApp> {
         RepositoryProvider<DealsRepository>(
           create: (_) => DealsRepositoryImpl(),
         ),
+        RepositoryProvider<HomeRepository>(create: (_) => HomeRepositoryImpl()),
         RepositoryProvider<ProductsRepository>(
           create: (_) => ProductsRepositoryImpl(),
         ),
         RepositoryProvider<InfoRepository>(create: (_) => InfoRepositoryImpl()),
+        RepositoryProvider<AccountRepository>(
+          create: (_) => AccountRepositoryImpl(),
+        ),
         RepositoryProvider<CartRepository>(create: (_) => CartRepositoryImpl()),
+        RepositoryProvider<CheckoutRepository>(
+          create: (_) => CheckoutRepositoryImpl(),
+        ),
         RepositoryProvider<WishlistRepository>(
           create: (_) => WishlistRepositoryImpl(),
         ),
@@ -87,6 +102,15 @@ class _MyAppState extends State<MyApp> {
           BlocProvider(
             create: (context) =>
                 DealsBloc(dealsRepository: context.read<DealsRepository>()),
+          ),
+          BlocProvider(
+            create: (context) =>
+                HomeHeroBloc(homeRepository: context.read<HomeRepository>()),
+          ),
+          BlocProvider(
+            create: (context) => HomeSectionsBloc(
+              homeRepository: context.read<HomeRepository>(),
+            ),
           ),
           BlocProvider(
             create: (context) =>

@@ -16,6 +16,15 @@ class LocationBloc extends Bloc<LocationEvent, LocationState> {
     on<OnFetchLocation>(_onFetch);
     on<OnLocationPermissionAnswered>(_onPermissionAnswered);
     on<OnChangeLocation>(_onChange);
+    on<OnSelectLocation>(_onSelect);
+  }
+
+  Future<void> _onSelect(
+    OnSelectLocation event,
+    Emitter<LocationState> emit,
+  ) async {
+    await locationRepository.saveLocation(event.location);
+    emit(LocationLoaded(event.location));
   }
 
   Future<void> _onChange(

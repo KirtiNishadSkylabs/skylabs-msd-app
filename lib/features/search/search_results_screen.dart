@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../shared/utils/deal_images.dart';
+import '../../shared/utils/deal_images.dart';
 
 // ---------------------------------------------------------------------------
 // Private data models
@@ -47,69 +47,55 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
   final Set<String> _activeFilters = {};
 
   static const _filterGroups = [
-    _FilterGroup(
-      'Price',
-      Icons.payments_outlined,
-      [r'$ — Budget', r'$$ — Mid-range', r'$$$ — Premium', r'$$$$ — Luxury'],
-    ),
-    _FilterGroup(
-      'Suggested',
-      Icons.recommend_outlined,
-      [
-        'Best Deal',
-        'Top Rated',
-        'Most Popular',
-        'New Arrival',
-        'Accepts Cards',
-        'Open Now',
-      ],
-    ),
-    _FilterGroup(
-      'Category',
-      Icons.category_outlined,
-      [
-        'Day Spa',
-        'Massage',
-        'Facial',
-        'Body Wrap',
-        'Nail Care',
-        'Hair & Beauty',
-        'Waxing',
-        'Meditation',
-      ],
-    ),
-    _FilterGroup(
-      'Features',
-      Icons.tune_outlined,
-      [
-        'Open Now',
-        'Couples Package',
-        'Gift Cards',
-        'Parking',
-        'Home Service',
-        'Women Only',
-        'Membership',
-        'Wheelchair Access',
-      ],
-    ),
-    _FilterGroup(
-      'Distance',
-      Icons.near_me_outlined,
-      [
-        'Under 1 km',
-        '1 – 3 km',
-        '3 – 5 km',
-        '5 – 10 km',
-        'Any distance',
-      ],
-    ),
+    _FilterGroup('Price', Icons.payments_outlined, [
+      r'$ — Budget',
+      r'$$ — Mid-range',
+      r'$$$ — Premium',
+      r'$$$$ — Luxury',
+    ]),
+    _FilterGroup('Suggested', Icons.recommend_outlined, [
+      'Best Deal',
+      'Top Rated',
+      'Most Popular',
+      'New Arrival',
+      'Accepts Cards',
+      'Open Now',
+    ]),
+    _FilterGroup('Category', Icons.category_outlined, [
+      'Day Spa',
+      'Massage',
+      'Facial',
+      'Body Wrap',
+      'Nail Care',
+      'Hair & Beauty',
+      'Waxing',
+      'Meditation',
+    ]),
+    _FilterGroup('Features', Icons.tune_outlined, [
+      'Open Now',
+      'Couples Package',
+      'Gift Cards',
+      'Parking',
+      'Home Service',
+      'Women Only',
+      'Membership',
+      'Wheelchair Access',
+    ]),
+    _FilterGroup('Distance', Icons.near_me_outlined, [
+      'Under 1 km',
+      '1 – 3 km',
+      '3 – 5 km',
+      '5 – 10 km',
+      'Any distance',
+    ]),
   ];
 
   static final _deals = [
     _SearchDeal(
       name: 'Serenity Spa & Wellness',
       category: 'Day Spa',
-      about: 'Signature massage, facial, and aromatherapy packages for complete mind-body relaxation.',
+      about:
+          'Signature massage, facial, and aromatherapy packages for complete mind-body relaxation.',
       image: kDealImages[0],
       price: r'$$',
       distance: '1.2 km',
@@ -119,7 +105,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
     _SearchDeal(
       name: 'Urban Massage Studio',
       category: 'Massage',
-      about: 'Swedish, deep tissue, and Thai massage by certified therapists in a modern studio.',
+      about:
+          'Swedish, deep tissue, and Thai massage by certified therapists in a modern studio.',
       image: kDealImages[1],
       price: r'$',
       distance: '0.8 km',
@@ -129,7 +116,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
     _SearchDeal(
       name: 'Glow Skin Clinic',
       category: 'Facial',
-      about: 'Medical-grade facials, chemical peels, and anti-aging treatments by skin specialists.',
+      about:
+          'Medical-grade facials, chemical peels, and anti-aging treatments by skin specialists.',
       image: kDealImages[2],
       price: r'$$$',
       distance: '2.4 km',
@@ -139,7 +127,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
     _SearchDeal(
       name: 'The Nail Lounge',
       category: 'Nail Care',
-      about: 'Gel manicures, spa pedicures, and nail art by trained nail artists.',
+      about:
+          'Gel manicures, spa pedicures, and nail art by trained nail artists.',
       image: kDealImages[3],
       price: r'$',
       distance: '0.5 km',
@@ -149,7 +138,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
     _SearchDeal(
       name: 'Zen Ayurveda Centre',
       category: 'Day Spa',
-      about: 'Authentic Ayurvedic therapies including Abhyanga, Shirodhara, and Panchakarma.',
+      about:
+          'Authentic Ayurvedic therapies including Abhyanga, Shirodhara, and Panchakarma.',
       image: kDealImages[4],
       price: r'$$$$',
       distance: '3.1 km',
@@ -159,7 +149,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
     _SearchDeal(
       name: 'Bloom Beauty Bar',
       category: 'Hair & Beauty',
-      about: 'Full-service hair salon offering cuts, colour, treatments, and blowouts.',
+      about:
+          'Full-service hair salon offering cuts, colour, treatments, and blowouts.',
       image: kDealImages[5],
       price: r'$$',
       distance: '1.8 km',
@@ -169,7 +160,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
     _SearchDeal(
       name: 'Lotus Wellness Spa',
       category: 'Day Spa',
-      about: 'Premium spa offering couples packages, hot stone therapy, and private suites.',
+      about:
+          'Premium spa offering couples packages, hot stone therapy, and private suites.',
       image: kDealImages[6],
       price: r'$$$',
       distance: '4.2 km',
@@ -179,7 +171,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
     _SearchDeal(
       name: 'Pure Balance Studio',
       category: 'Meditation',
-      about: 'Guided meditation, sound healing, and mindfulness sessions for stress relief.',
+      about:
+          'Guided meditation, sound healing, and mindfulness sessions for stress relief.',
       image: kDealImages[7],
       price: r'$',
       distance: '2.0 km',
@@ -189,7 +182,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
     _SearchDeal(
       name: 'Velvet Touch Wax Studio',
       category: 'Waxing',
-      about: 'Full and half body waxing with premium quality wax and experienced therapists.',
+      about:
+          'Full and half body waxing with premium quality wax and experienced therapists.',
       image: kDealImages[8],
       price: r'$',
       distance: '1.4 km',
@@ -199,7 +193,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
     _SearchDeal(
       name: 'The Stone Garden Spa',
       category: 'Massage',
-      about: 'Specialist in hot stone, lava shell, and aromatherapy massage therapies.',
+      about:
+          'Specialist in hot stone, lava shell, and aromatherapy massage therapies.',
       image: kDealImages[9],
       price: r'$$$',
       distance: '5.6 km',
@@ -226,7 +221,9 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
           builder: (_, setSheetState) {
             final textTheme = Theme.of(context).textTheme;
             final colorScheme = Theme.of(context).colorScheme;
-            final active = group.options.where(_activeFilters.contains).toList();
+            final active = group.options
+                .where(_activeFilters.contains)
+                .toList();
 
             return Padding(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
@@ -239,13 +236,15 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                       Icon(group.icon, color: colorScheme.primary),
                       const SizedBox(width: 8),
                       Expanded(
-                          child: Text(group.name,
-                              style: textTheme.titleLarge)),
+                        child: Text(group.name, style: textTheme.titleLarge),
+                      ),
                       if (active.isNotEmpty)
                         TextButton(
                           onPressed: () {
                             setState(
-                                () => group.options.forEach(_activeFilters.remove));
+                              () =>
+                                  group.options.forEach(_activeFilters.remove),
+                            );
                             setSheetState(() {});
                           },
                           child: const Text('Clear'),
@@ -321,8 +320,10 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                 height: 56,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
                   children: [
                     // "All filters" button with total active count
                     ActionChip(
@@ -396,8 +397,9 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
             sliver: SliverToBoxAdapter(
               child: Text(
                 '${_deals.length} results',
-                style: textTheme.labelLarge
-                    ?.copyWith(color: colorScheme.onSurfaceVariant),
+                style: textTheme.labelLarge?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
               ),
             ),
           ),
@@ -408,8 +410,7 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
             sliver: SliverList.separated(
               itemCount: _deals.length,
               separatorBuilder: (_, _) => const SizedBox(height: 8),
-              itemBuilder: (context, index) =>
-                  _DealCard(deal: _deals[index]),
+              itemBuilder: (context, index) => _DealCard(deal: _deals[index]),
             ),
           ),
         ],
@@ -440,9 +441,7 @@ class _FilterGroupChip extends StatelessWidget {
 
     return FilterChip(
       avatar: Icon(group.icon, size: 16),
-      label: Text(
-        isActive ? '${group.name} ($activeCount)' : group.name,
-      ),
+      label: Text(isActive ? '${group.name} ($activeCount)' : group.name),
       selected: isActive,
       showCheckmark: false,
       onSelected: (_) => onTap(),
@@ -493,14 +492,19 @@ class _DealCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(deal.name,
-                            style: textTheme.titleMedium,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis),
+                        Text(
+                          deal.name,
+                          style: textTheme.titleMedium,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                         const SizedBox(height: 2),
-                        Text(deal.category,
-                            style: textTheme.bodySmall?.copyWith(
-                                color: colorScheme.onSurfaceVariant)),
+                        Text(
+                          deal.category,
+                          style: textTheme.bodySmall?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -518,8 +522,9 @@ class _DealCard extends StatelessWidget {
               // Description
               Text(
                 deal.about,
-                style: textTheme.bodyMedium
-                    ?.copyWith(color: colorScheme.onSurfaceVariant),
+                style: textTheme.bodyMedium?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -531,9 +536,7 @@ class _DealCard extends StatelessWidget {
                   Chip(
                     label: Text(deal.isOpen ? 'Open' : 'Closed'),
                     avatar: Icon(
-                      deal.isOpen
-                          ? Icons.circle
-                          : Icons.circle_outlined,
+                      deal.isOpen ? Icons.circle : Icons.circle_outlined,
                       size: 10,
                       color: deal.isOpen
                           ? colorScheme.tertiary
@@ -553,23 +556,33 @@ class _DealCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   // Rating
-                  Icon(Icons.star_rounded,
-                      size: 16, color: colorScheme.primary),
+                  Icon(
+                    Icons.star_rounded,
+                    size: 16,
+                    color: colorScheme.primary,
+                  ),
                   const SizedBox(width: 2),
                   Text(deal.rating, style: textTheme.labelMedium),
                   const SizedBox(width: 8),
                   // Distance
-                  Icon(Icons.near_me_outlined,
-                      size: 14, color: colorScheme.onSurfaceVariant),
+                  Icon(
+                    Icons.near_me_outlined,
+                    size: 14,
+                    color: colorScheme.onSurfaceVariant,
+                  ),
                   const SizedBox(width: 2),
-                  Text(deal.distance,
-                      style: textTheme.labelMedium?.copyWith(
-                          color: colorScheme.onSurfaceVariant)),
+                  Text(
+                    deal.distance,
+                    style: textTheme.labelMedium?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                   const Spacer(),
                   // Book button
                   FilledButton.tonal(
                     style: FilledButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 16)),
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                    ),
                     onPressed: () {},
                     child: const Text('Book'),
                   ),

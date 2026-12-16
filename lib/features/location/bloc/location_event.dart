@@ -20,6 +20,13 @@ class OnChangeLocation extends LocationEvent {
   OnChangeLocation({required this.query});
 }
 
+/// The user picked a place from the suggestions; it becomes the location.
+class OnSelectLocation extends LocationEvent {
+  final UserLocation location;
+
+  OnSelectLocation(this.location);
+}
+
 /// The user's answer to the in-app "Allow location access?" dialog.
 class OnLocationPermissionAnswered extends LocationEvent {
   final bool allow;

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_strings.dart';
 import '../../../core/widgets/app_error_view.dart';
@@ -10,6 +11,8 @@ import '../../detail/widgets/catalog_card_actions.dart';
 import '../../../core/widgets/catalog_item_card.dart';
 import '../../../core/widgets/paginated_list_view.dart';
 import '../../../core/widgets/location_listener.dart';
+import '../../../core/widgets/count_badge.dart';
+import '../../../shared/bloc/nav_counts_cubit.dart';
 import '../../deals/bloc/deals_bloc.dart';
 import '../../deals/model/repositories/deals_repository.dart';
 import '../../location/bloc/location_bloc.dart';
@@ -47,7 +50,10 @@ class SearchScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.searchTitle)),
+      appBar: AppBar(
+        title: const Text(AppStrings.searchTitle),
+        actions: const [SavedItemsActions()],
+      ),
       body: MultiBlocProvider(
         // Screen-local blocs; Deals / Products / Location / Categories are
         // app-wide (see main.dart).
@@ -553,6 +559,40 @@ class _ProductsList extends StatelessWidget {
           },
         ),
       },
+    );
+  }
+}
+
+/// Wishlist and cart shortcuts (with item counts) for a screen's app bar, so
+/// they open without going back to the home tabs.
+class SavedItemsActions extends StatelessWidget {
+  const SavedItemsActions({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<NavCountsCubit, NavCounts>(
+      builder: (context, counts) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            tooltip: AppStrings.navWishlist,
+            icon: CountBadge(
+              count: counts.wishlist,
+              child: const Icon(Icons.favorite_border),
+            ),
+            onPressed: () => context.push(RoutesName.wishlistScreen),
+          ),
+          IconButton(
+            tooltip: AppStrings.navCart,
+            icon: CountBadge(
+              count: counts.cart,
+              child: const Icon(Icons.shopping_cart_outlined),
+            ),
+            onPressed: () => context.push(RoutesName.cartScreen),
+          ),
+          const SizedBox(width: 4),
+        ],
+      ),
     );
   }
 }

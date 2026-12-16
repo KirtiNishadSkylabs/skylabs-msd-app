@@ -16,4 +16,5 @@ class AppConfigs {
   static const filterMaxPrice = 5000.0;
   static const filterPriceStep = 100.0;
   static const defaultPageSize = 12;
+  static const ordersPageSize = 50;
 }

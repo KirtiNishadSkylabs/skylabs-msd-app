@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../constants/app_strings.dart';
@@ -7,7 +9,11 @@ import 'app_network_image.dart';
 /// Card used for deals and products: image, price (with original price and
 /// discount), title, vendor, optional location + distance, and the
 /// "Add to cart" / favourite actions.
-class CatalogItemCard extends StatelessWidget {
+///
+/// [onAddToCart] and [onFavorite] may return a Future: the matching button is
+/// disabled (the cart one shows a spinner) until it completes, so a slow
+/// request can't be fired twice.
+class CatalogItemCard extends StatefulWidget {
   final String? imageUrl;
   final String title;
   final double? price;
@@ -23,8 +29,8 @@ class CatalogItemCard extends StatelessWidget {
   final String? distanceText;
   final bool isFavorite;
   final VoidCallback? onTap;
-  final VoidCallback? onAddToCart;
-  final VoidCallback? onFavorite;
+  final FutureOr<void> Function()? onAddToCart;
+  final FutureOr<void> Function()? onFavorite;
 
   /// Tighter spacing, smaller text and buttons, for narrow (two-column)
   /// layouts.
@@ -48,7 +54,38 @@ class CatalogItemCard extends StatelessWidget {
   });
 
   @override
+  State<CatalogItemCard> createState() => _CatalogItemCardState();
+}
+
+class _CatalogItemCardState extends State<CatalogItemCard> {
+  bool _adding = false;
+  bool _togglingFavorite = false;
+
+  /// Runs [action]; [setBusy] is true while it is still running.
+  Future<void> _guard(
+    FutureOr<void> Function() action,
+    void Function(bool busy) setBusy,
+  ) async {
+    setState(() => setBusy(true));
+    try {
+      await action();
+    } finally {
+      if (mounted) setState(() => setBusy(false));
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final imageUrl = widget.imageUrl;
+    final title = widget.title;
+    final price = widget.price;
+    final originalPrice = widget.originalPrice;
+    final discountPercent = widget.discountPercent;
+    final vendorName = widget.vendorName;
+    final locationText = widget.locationText;
+    final distanceText = widget.distanceText;
+    final isFavorite = widget.isFavorite;
+    final compact = widget.compact;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final muted = (compact ? textTheme.bodySmall : textTheme.bodyMedium)
@@ -57,8 +94,12 @@ class CatalogItemCard extends StatelessWidget {
         (locationText?.isNotEmpty ?? false) ||
         (distanceText?.isNotEmpty ?? false);
 
+    final onAddToCart = widget.onAddToCart;
+    final onFavorite = widget.onFavorite;
     final addButton = FilledButton.icon(
-      onPressed: onAddToCart,
+      onPressed: onAddToCart == null || _adding
+          ? null
+          : () => _guard(onAddToCart, (b) => _adding = b),
       style: compact
           ? FilledButton.styleFrom(
               minimumSize: const Size(0, 36),
@@ -67,7 +108,12 @@ class CatalogItemCard extends StatelessWidget {
               textStyle: textTheme.labelMedium,
             )
           : null,
-      icon: Icon(Icons.add_shopping_cart, size: compact ? 16 : 18),
+      icon: _adding
+          ? SizedBox.square(
+              dimension: compact ? 16 : 18,
+              child: const CircularProgressIndicator(strokeWidth: 2),
+            )
+          : Icon(Icons.add_shopping_cart, size: compact ? 16 : 18),
       label: const Text(
         AppStrings.addToCart,
         maxLines: 1,
@@ -78,9 +124,12 @@ class CatalogItemCard extends StatelessWidget {
       isFavorite ? Icons.favorite : Icons.favorite_border,
       size: compact ? 20 : null,
     );
+    final favoritePressed = onFavorite == null || _togglingFavorite
+        ? null
+        : () => _guard(onFavorite, (b) => _togglingFavorite = b);
     final favoriteButton = compact
         ? IconButton.filled(
-            onPressed: onFavorite,
+            onPressed: favoritePressed,
             tooltip: AppStrings.favorite,
             icon: favoriteIcon,
             visualDensity: VisualDensity.compact,
@@ -88,7 +137,7 @@ class CatalogItemCard extends StatelessWidget {
             padding: EdgeInsets.zero,
           )
         : IconButton.outlined(
-            onPressed: onFavorite,
+            onPressed: favoritePressed,
             tooltip: AppStrings.favorite,
             icon: favoriteIcon,
           );
@@ -102,7 +151,7 @@ class CatalogItemCard extends StatelessWidget {
         side: BorderSide(color: colorScheme.outlineVariant),
       ),
       child: InkWell(
-        onTap: onTap,
+        onTap: widget.onTap,
         child: Padding(
           padding: const EdgeInsets.all(8),
           child: Column(
@@ -146,8 +195,7 @@ class CatalogItemCard extends StatelessWidget {
                             ),
                           ),
                         ],
-                        if (discountPercent != null &&
-                            discountPercent! > 0) ...[
+                        if (discountPercent != null && discountPercent > 0) ...[
                           Text(
                             Formatters.discount(discountPercent),
                             style: textTheme.labelLarge?.copyWith(
@@ -176,7 +224,7 @@ class CatalogItemCard extends StatelessWidget {
                     ],
                     if (vendorName != null)
                       Text(
-                        vendorName!,
+                        vendorName,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: muted,

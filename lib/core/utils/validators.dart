@@ -30,6 +30,27 @@ class Validators {
     return null;
   }
 
+  static const pincodeLength = 6;
+
+  static String? fullName(String? value) =>
+      (value?.trim().length ?? 0) < 2 ? AppStrings.nameRequired : null;
+
+  static String? address(String? value) =>
+      (value?.trim().isEmpty ?? true) ? AppStrings.addressRequired : null;
+
+  static String? city(String? value) =>
+      (value?.trim().isEmpty ?? true) ? AppStrings.cityRequired : null;
+
+  static String? state(String? value) =>
+      (value?.trim().isEmpty ?? true) ? AppStrings.stateRequired : null;
+
+  static String? pincode(String? value) {
+    final v = value?.trim() ?? '';
+    if (v.isEmpty) return AppStrings.pincodeRequired;
+    if (!RegExp(r'^[1-9]\d{5}$').hasMatch(v)) return AppStrings.pincodeInvalid;
+    return null;
+  }
+
   static String? phone(String? value) {
     final v = value?.trim() ?? '';
     if (v.isEmpty) return AppStrings.phoneRequired;
